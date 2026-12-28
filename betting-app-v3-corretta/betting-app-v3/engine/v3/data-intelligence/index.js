@@ -1,4 +1,4 @@
-export { DATA_SOURCES, normalizeSource, getSourceConfig } from './source-registry.js';
+export { DATA_SOURCES, normalizeSource, getSourceConfig, isSourceEligibleForLiveConsensus, isSourceEligibleForHistoricalCrossCheck } from './source-registry.js';
 export { normalizeObservation } from './normalize-observation.js';
 export { canMatchObservations, clusterObservations, canonicalMatchKey } from './match-events.js';
 export { reconcileEventCorpus } from './reconcile.js';
