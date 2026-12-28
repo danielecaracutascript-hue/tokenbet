@@ -22,6 +22,15 @@ if (fs.existsSync(live2SportPath)) {
   for await (const line of reader) if (line.trim()) live2SportEvents.push(JSON.parse(line));
 }
 const internalModelingEvents = [...rundownEvents, ...openFootballEvents, ...live2SportEvents];
-const state = runShadowEngine(db, { internalModelingEvents });
+// Upcoming/live provider events are prediction candidates; historical finals remain training data only.
+const now = Date.now();
+const externalCandidates = rundownEvents
+  .filter((event) => ['scheduled', 'live', 'open'].includes(String(event.status ?? '').toLowerCase()))
+  .filter((event) => {
+    const startAt = Date.parse(event.startAt ?? '');
+    return Number.isFinite(startAt) && startAt >= now - 6 * 60 * 60 * 1000;
+  })
+  .map((event) => ({ ...event, status: event.status === 'scheduled' ? 'open' : event.status }));
+const state = runShadowEngine(db, { internalModelingEvents, candidateEvents: externalCandidates });
 writeEngineState(path.join(root, 'engine-v3-state.json'), state);
 console.log(JSON.stringify({ primaryDatabaseAvailable: hasPrimaryDatabase, engineVersion: state.engineVersion, mode: state.mode, summary: state.summary, internalModelingEvents: internalModelingEvents.length, rundownEvents: rundownEvents.length, openFootballEvents: openFootballEvents.length, live2SportEvents: live2SportEvents.length, updatedAt: state.updatedAt }, null, 2));
