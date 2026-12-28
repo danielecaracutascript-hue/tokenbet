@@ -1,4 +1,4 @@
-import { DATA_SOURCES, isSourceEligibleForLiveConsensus } from './source-registry.js';
+import { DATA_SOURCES, isSourceEligibleForLiveConsensus, isSourceEligibleForHistoricalCrossCheck } from './source-registry.js';
 import { normalizeObservation } from './normalize-observation.js';
 import { clusterObservations, canonicalMatchKey } from './match-events.js';
 
@@ -37,6 +37,7 @@ function scoreInCanonicalOrientation(item, canonical) {
 function consensusFor(cluster, sourceRegistry) {
   const canonical = cluster[0];
   const sources = [...new Set(cluster.map((x) => x.source))];
+  const independentGroups = [...new Set(cluster.map((x) => sourceRegistry[x.source]?.independenceGroup ?? x.source))];
   const weights = cluster.map((x) => ({ value: x.startAt, weight: sourceRegistry[x.source]?.trust ?? 1 }));
   const startAt = weightedMode(weights)?.value ?? cluster[0].startAt;
   const liveSources = cluster.filter((x) => x.isLive).map((x) => x.source);
@@ -53,7 +54,8 @@ function consensusFor(cluster, sourceRegistry) {
   const top = resultCandidates[0] ?? null;
   const second = resultCandidates[1] ?? null;
   const resultConflict = Boolean(top && second);
-  const resultVerified = Boolean(top && top.sources.length >= 2 && !resultConflict);
+  const resultIndependentGroups = top ? [...new Set(top.sources.map((source) => sourceRegistry[source]?.independenceGroup ?? source))] : [];
+  const resultVerified = Boolean(top && resultIndependentGroups.length >= 2 && !resultConflict);
   const scoreGroups = new Map();
   for (const item of cluster) {
     const normalizedScore = scoreInCanonicalOrientation(item, canonical);
@@ -64,14 +66,17 @@ function consensusFor(cluster, sourceRegistry) {
   }
   const scoreCandidates = [...scoreGroups.values()].sort((a, b) => b.sources.length - a.sources.length);
   const scoreConflict = scoreCandidates.length > 1;
-  const verifiedScore = scoreCandidates[0]?.sources.length >= 2 && !scoreConflict ? scoreCandidates[0].score : null;
+  const scoreIndependentGroups = scoreCandidates[0]
+    ? [...new Set(scoreCandidates[0].sources.map((source) => sourceRegistry[source]?.independenceGroup ?? source))]
+    : [];
+  const verifiedScore = scoreIndependentGroups.length >= 2 && !scoreConflict ? scoreCandidates[0].score : null;
   const status = resultVerified ? 'final_verified' : resultConflict || scoreConflict ? 'quarantined_conflict' : sources.length >= 2 ? 'matched_unverified' : 'single_source';
-  const sourceCoverage = Math.min(1, sources.length / 3);
+  const sourceCoverage = Math.min(1, independentGroups.length / 3);
   const consensusScore = Math.round(100 * (0.55 * sourceCoverage + 0.25 * (resultVerified ? 1 : 0) + 0.20 * (verifiedScore ? 1 : 0)));
   return {
     matchKey: canonicalMatchKey(cluster[0]), sport: cluster[0].sport,
     competition: cluster[0].competitionLabel, home: cluster[0].home, away: cluster[0].away,
-    startAt, sources, sourceCount: sources.length, liveSources,
+    startAt, sources, sourceCount: sources.length, independentSourceCount: independentGroups.length, liveSources,
     status, consensusScore, verifiedResult: resultVerified ? top.result : null,
     verifiedScore, conflicts: { result: resultConflict, score: scoreConflict },
     observations: cluster.map((x) => ({ source: x.source, sourceEventId: x.sourceEventId, observedAt: x.observedAt, status: x.status, score: x.score, result: x.result })),
@@ -83,7 +88,8 @@ function consensusFor(cluster, sourceRegistry) {
  * The production registry is licence-gated. Tests may inject an isolated
  * source registry; historical-only datasets never enter live consensus.
  */
-export function reconcileEventCorpus(events = [], { sourceRegistry = DATA_SOURCES } = {}) {
+export function reconcileEventCorpus(events = [], { sourceRegistry = DATA_SOURCES, mode = 'live' } = {}) {
+  if (!['live', 'historical'].includes(mode)) throw new TypeError('mode must be live or historical');
   const accepted = [];
   const eligible = [];
   const rejected = [];
@@ -95,7 +101,10 @@ export function reconcileEventCorpus(events = [], { sourceRegistry = DATA_SOURCE
       continue;
     }
     accepted.push(normalized.observation);
-    if (isSourceEligibleForLiveConsensus(normalized.observation.source, sourceRegistry)) {
+    const eligibleForMode = mode === 'live'
+      ? isSourceEligibleForLiveConsensus(normalized.observation.source, sourceRegistry)
+      : isSourceEligibleForHistoricalCrossCheck(normalized.observation.source, sourceRegistry);
+    if (eligibleForMode) {
       eligible.push(normalized.observation);
     } else {
       excludedByPolicy.push({ eventId: event?.id ?? null, source: normalized.observation.source, reason: 'source_not_licensed_for_live_consensus' });
@@ -111,9 +120,12 @@ export function reconcileEventCorpus(events = [], { sourceRegistry = DATA_SOURCE
     policy: {
       providerOddsUsed: false,
       sourcePolicyEnforced: true,
+      mode,
       minimumIndependentSourcesForVerifiedResult: 2,
       conflictsAreQuarantined: true,
-      liveConsensusRequiresInternalModelingAndLiveConsensusPermission: true,
+      liveConsensusRequiresInternalModelingAndLiveConsensusPermission: mode === 'live',
+      historicalCrossCheckRequiresExplicitSourcePermission: mode === 'historical',
+      verificationRequiresTwoIndependentSourceGroups: true,
       publicDisplayAndBetSettlementRequireSeparatePermissions: true,
     },
     totals: {
