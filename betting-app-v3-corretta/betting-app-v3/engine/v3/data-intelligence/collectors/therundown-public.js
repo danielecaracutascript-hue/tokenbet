@@ -28,7 +28,7 @@ function eventNameParticipants(value) {
   const matchup = cleaned.split(/\s+-\s+/).at(-1) ?? '';
   const at = matchup.match(/^(.+?)\s+at\s+(.+)$/i);
   if (at) return { away: at[1].trim(), home: at[2].trim() };
-  const vs = matchup.match(/^(.+?)\s+(?:vs\\.?|v)\s+(.+)$/i);
+  const vs = matchup.match(/^(.+?)\s+(?:vs\.?|v)\s+(.+)$/i);
   if (vs) return { home: vs[1].trim(), away: vs[2].trim() };
   return { home: '', away: '' };
 }
@@ -114,7 +114,7 @@ export function normalizeTheRundownEvent(raw, { sportName, asOf, isFinalList = f
 
 async function requestJson(fetchImpl, url, options = {}) {
   const response = await fetchImpl(url, options);
-  if (!response?.ok) throw new Error(`TheRundown request failed: HTTP ${response?.status ?? 'unknown'}`);
+  if (!response?.ok) { const error = new Error(`TheRundown request failed: HTTP ${response?.status ?? 'unknown'}`); error.status = response?.status; throw error; }
   return response.json();
 }
 
@@ -148,9 +148,15 @@ export async function collectTheRundownSchedules({
   for (let index = 0; index < selected.length; index += 1) {
     if (index > 0 && minIntervalMs > 0) await waitImpl(minIntervalMs);
     const sport = selected[index];
-    const payload = await requestJson(fetchImpl, `${BASE_URL}/public/schedule/${sport.id}`, {
-      headers: { accept: 'application/json', key: apiKey },
-    });
+    let payload;
+    try {
+      payload = await requestJson(fetchImpl, `${BASE_URL}/public/schedule/${sport.id}`, {
+        headers: { accept: 'application/json', key: apiKey },
+      });
+    } catch (error) {
+      sources.push({ source: 'therundown', sportId: sport.id, sportName: sport.name, received: 0, accepted: 0, unavailable: error.status === 404, error: error.message });
+      continue;
+    }
     const asOf = payload?.meta?.as_of ?? null;
     const groups = [
       { rows: Array.isArray(payload?.upcoming) ? payload.upcoming : [], isFinalList: false },
