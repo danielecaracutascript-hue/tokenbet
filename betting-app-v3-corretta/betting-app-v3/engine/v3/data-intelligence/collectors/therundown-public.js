@@ -24,11 +24,11 @@ function canonicalSport(name) {
 }
 
 function eventNameParticipants(value) {
-  const cleaned = String(value ?? '').replace(/\\s+-\\s+\\d{4}-\\d{2}-\\d{2}T.*$/i, '').trim();
-  const matchup = cleaned.split(/\\s+-\\s+/).at(-1) ?? '';
-  const at = matchup.match(/^(.+?)\\s+at\\s+(.+)$/i);
+  const cleaned = String(value ?? '').replace(/\s+-\s+\d{4}-\d{2}-\d{2}T.*$/i, '').trim();
+  const matchup = cleaned.split(/\s+-\s+/).at(-1) ?? '';
+  const at = matchup.match(/^(.+?)\s+at\s+(.+)$/i);
   if (at) return { away: at[1].trim(), home: at[2].trim() };
-  const vs = matchup.match(/^(.+?)\\s+(?:vs\\.?|v)\\s+(.+)$/i);
+  const vs = matchup.match(/^(.+?)\s+(?:vs\\.?|v)\s+(.+)$/i);
   if (vs) return { home: vs[1].trim(), away: vs[2].trim() };
   return { home: '', away: '' };
 }
