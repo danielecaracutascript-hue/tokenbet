@@ -23,6 +23,16 @@ function canonicalSport(name) {
   return normalizeSport(value);
 }
 
+function eventNameParticipants(value) {
+  const cleaned = String(value ?? '').replace(/\\s+-\\s+\\d{4}-\\d{2}-\\d{2}T.*$/i, '').trim();
+  const matchup = cleaned.split(/\\s+-\\s+/).at(-1) ?? '';
+  const at = matchup.match(/^(.+?)\\s+at\\s+(.+)$/i);
+  if (at) return { away: at[1].trim(), home: at[2].trim() };
+  const vs = matchup.match(/^(.+?)\\s+(?:vs\\.?|v)\\s+(.+)$/i);
+  if (vs) return { home: vs[1].trim(), away: vs[2].trim() };
+  return { home: '', away: '' };
+}
+
 function teamLabel(team) {
   const name = String(team?.name ?? '').trim();
   const mascot = String(team?.mascot ?? '').trim();
@@ -42,13 +52,14 @@ function eventStatus(rawStatus, isFinalList) {
  * Convert a TheRundown public schedule record into TokenBet's factual event
  * schema. The endpoint contains no bookmaker markets or prices.
  */
-export function normalizeTheRundownEvent(raw, { sportName, asOf } = {}) {
+export function normalizeTheRundownEvent(raw, { sportName, asOf, isFinalList = false } = {}) {
   const sport = canonicalSport(sportName);
   const teams = Array.isArray(raw?.teams_normalized) ? raw.teams_normalized : [];
   const homeTeam = teams.find((team) => team?.is_home === true);
   const awayTeam = teams.find((team) => team?.is_away === true);
-  const home = teamLabel(homeTeam);
-  const away = teamLabel(awayTeam);
+  const parsedParticipants = eventNameParticipants(raw?.schedule?.event_name);
+  const home = teamLabel(homeTeam) || parsedParticipants.home;
+  const away = teamLabel(awayTeam) || parsedParticipants.away;
   const startAt = raw?.event_date && Number.isFinite(Date.parse(raw.event_date))
     ? new Date(raw.event_date).toISOString()
     : null;
@@ -59,7 +70,7 @@ export function normalizeTheRundownEvent(raw, { sportName, asOf } = {}) {
   const scoreHome = Number(raw?.score?.score_home);
   const scoreAway = Number(raw?.score?.score_away);
   const hasScore = Number.isInteger(scoreHome) && Number.isInteger(scoreAway) && scoreHome >= 0 && scoreAway >= 0;
-  const status = eventStatus(raw?.score?.event_status, false);
+  const status = eventStatus(raw?.score?.event_status, isFinalList);
   const settledAt = status === 'settled' && asOf && Number.isFinite(Date.parse(asOf))
     ? new Date(asOf).toISOString()
     : null;
@@ -123,7 +134,7 @@ export async function collectTheRundownSchedules({
   if (typeof fetchImpl !== 'function') throw new Error('A fetch implementation is required');
 
   const directory = await requestJson(fetchImpl, `${BASE_URL}/sports`, {
-    headers: { accept: 'application/json' },
+    headers: { accept: 'application/json', key: apiKey },
   });
   const sports = Array.isArray(directory?.sports) ? directory.sports : [];
   const selected = sports
@@ -141,13 +152,14 @@ export async function collectTheRundownSchedules({
       headers: { accept: 'application/json', key: apiKey },
     });
     const asOf = payload?.meta?.as_of ?? null;
-    const rows = [
-      ...(Array.isArray(payload?.upcoming) ? payload.upcoming : []),
-      ...(Array.isArray(payload?.finals) ? payload.finals : []),
+    const groups = [
+      { rows: Array.isArray(payload?.upcoming) ? payload.upcoming : [], isFinalList: false },
+      { rows: Array.isArray(payload?.finals) ? payload.finals : [], isFinalList: true },
     ];
+    const rows = groups.flatMap((group) => group.rows);
     let accepted = 0;
-    for (const row of rows) {
-      const normalized = normalizeTheRundownEvent(row, { sportName: sport.name, asOf });
+    for (const group of groups) for (const row of group.rows) {
+      const normalized = normalizeTheRundownEvent(row, { sportName: sport.name, asOf, isFinalList: group.isFinalList });
       if (normalized.valid) {
         events.push(normalized.event);
         accepted += 1;
