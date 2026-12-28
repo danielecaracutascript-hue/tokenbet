@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DATA_SOURCES, normalizeSource, normalizeObservation, canMatchObservations, reconcileEventCorpus } from '../engine/v3/data-intelligence/index.js';
 
-const TEST_SOURCE_REGISTRY = Object.fromEntries(['espn', 'sofascore', 'flashscore'].map((source) => [source, { enabled: true, trust: 1, permissions: { internalModeling: true, liveConsensus: true } }]));
+const TEST_SOURCE_REGISTRY = Object.fromEntries(['espn', 'sofascore', 'flashscore'].map((source) => [source, { enabled: true, trust: 1, independenceGroup: source, permissions: { internalModeling: true, liveConsensus: true, historicalCrossCheck: true } }]));
 
 function reconcileForTest(events) { return reconcileEventCorpus(events, { sourceRegistry: TEST_SOURCE_REGISTRY }); }
 
@@ -121,4 +121,39 @@ test('TheRundown facts can enter internal live consensus but are never bet settl
   assert.equal(report.totals.eligibleObservations, 1);
   assert.equal(report.totals.singleSourceMatches, 1);
   assert.equal(report.totals.verifiedFinalResults, 0);
+});
+
+
+test('date-only historical fixtures match exact same-day provider timestamps', () => {
+  const dated = event({ id: 'historical', source: 'espn', startAt: '2026-12-20T00:00:00Z' });
+  dated.startAtPrecision = 'date';
+  const timed = event({ id: 'live', source: 'sofascore', startAt: '2026-12-20T20:00:00Z' });
+  const a = normalizeObservation(dated).observation;
+  const b = normalizeObservation(timed).observation;
+  assert.equal(canMatchObservations(a, b), true);
+  assert.equal(canMatchObservations(a, { ...b, startAt: '2026-12-21T00:30:00Z' }), false);
+});
+
+test('historical verification requires two independent source groups', () => {
+  const sourceRegistry = {
+    openfootball: { enabled: true, trust: 1, independenceGroup: 'openfootball', permissions: { internalModeling: true, historicalCrossCheck: true } },
+    therundown: { enabled: true, trust: 1, independenceGroup: 'therundown', permissions: { internalModeling: true, historicalCrossCheck: true } },
+    footballcsv: { enabled: true, trust: 1, independenceGroup: 'openfootball', permissions: { internalModeling: true, historicalCrossCheck: true } },
+  };
+  const make = (source, id) => ({
+    ...event({ id, source }),
+    startAtPrecision: 'date',
+  });
+  const report = reconcileEventCorpus([
+    make('openfootball', '1'),
+    make('therundown', '2'),
+  ], { sourceRegistry, mode: 'historical' });
+  assert.equal(report.totals.reconciledMatches, 1);
+  assert.equal(report.totals.verifiedFinalResults, 1);
+  const sameGroup = reconcileEventCorpus([
+    make('openfootball', '3'),
+    make('footballcsv', '4'),
+  ], { sourceRegistry, mode: 'historical' });
+  assert.equal(sameGroup.totals.verifiedFinalResults, 0);
+  assert.equal(sameGroup.matches[0].independentSourceCount, 1);
 });
