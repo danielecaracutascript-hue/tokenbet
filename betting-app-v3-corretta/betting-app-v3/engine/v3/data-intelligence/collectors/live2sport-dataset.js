@@ -60,12 +60,13 @@ function parseFinalScore(value) {
  */
 export function normalizeLive2SportDatasetRow(row, { publishedAt = LIVE2SPORT_DATASET_PUBLISHED_AT } = {}) {
   const sport = datasetSport(row?.sport);
+  const matchId = String(row?.match_id ?? '').trim();
   const home = String(row?.home_team ?? '').trim();
   const away = String(row?.away_team ?? '').trim();
   const kickoff = row?.kickoff_utc && Number.isFinite(Date.parse(row.kickoff_utc))
     ? new Date(row.kickoff_utc).toISOString()
     : null;
-  if (!sport || !home || !away || home.toLowerCase() === away.toLowerCase() || !kickoff) {
+  if (!matchId || !sport || !home || !away || home.toLowerCase() === away.toLowerCase() || !kickoff) {
     return { valid: false, reason: 'unsupported_sport_or_invalid_match_identity' };
   }
 
@@ -97,8 +98,8 @@ export function normalizeLive2SportDatasetRow(row, { publishedAt = LIVE2SPORT_DA
   return {
     valid: true,
     event: {
-      id: `l2s26_${String(row.match_id ?? '').trim()}`,
-      externalId: String(row.match_id ?? '').trim(),
+      id: `l2s26_${matchId}`,
+      externalId: matchId,
       source: 'live2sport_dataset',
       sport,
       league: String(row.league ?? '').trim(),
