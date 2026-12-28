@@ -2,3 +2,5 @@ export { DATA_SOURCES, normalizeSource, getSourceConfig } from './source-registr
 export { normalizeObservation } from './normalize-observation.js';
 export { canMatchObservations, clusterObservations, canonicalMatchKey } from './match-events.js';
 export { reconcileEventCorpus } from './reconcile.js';
+
+export { collectTheRundownSchedules, normalizeTheRundownEvent } from './collectors/therundown-public.js';
