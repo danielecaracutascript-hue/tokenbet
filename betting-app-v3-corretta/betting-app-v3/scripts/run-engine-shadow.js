@@ -30,7 +30,11 @@ const externalCandidates = rundownEvents
     const startAt = Date.parse(event.startAt ?? '');
     return Number.isFinite(startAt) && startAt >= now - 6 * 60 * 60 * 1000;
   })
-  .map((event) => ({ ...event, status: event.status === 'scheduled' ? 'open' : event.status }));
+  .map((event) => ({
+    ...event,
+    pricingPhase: String(event.status).toLowerCase() === 'live' ? 'live' : 'prematch',
+    status: event.status === 'scheduled' ? 'open' : event.status,
+  }));
 const state = runShadowEngine(db, { internalModelingEvents, candidateEvents: externalCandidates });
 writeEngineState(path.join(root, 'engine-v3-state.json'), state);
 console.log(JSON.stringify({ primaryDatabaseAvailable: hasPrimaryDatabase, engineVersion: state.engineVersion, mode: state.mode, summary: state.summary, internalModelingEvents: internalModelingEvents.length, rundownEvents: rundownEvents.length, openFootballEvents: openFootballEvents.length, live2SportEvents: live2SportEvents.length, updatedAt: state.updatedAt }, null, 2));
