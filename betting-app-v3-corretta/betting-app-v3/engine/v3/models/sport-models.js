@@ -30,7 +30,7 @@ function observedDrawRate(records) {
   return records.length ? draws / records.length : null;
 }
 
-export function probabilitiesForSport({ sport, teams, table, records, outcomeCount }) {
+export function probabilitiesForSport({ sport, teams, table, records, outcomeCount, drawRate: suppliedDrawRate = null }) {
   if (!SPORTS[sport] || !teams || !table || !Array.isArray(records)) return null;
   const [homeWin, awayWin] = eloProbabilities({ ...teams, table, sport }) || [];
   if (!Number.isFinite(homeWin) || !Number.isFinite(awayWin)) return null;
@@ -38,7 +38,7 @@ export function probabilitiesForSport({ sport, teams, table, records, outcomeCou
   if (outcomeCount !== 3 || !['soccer', 'handball', 'rugby', 'hockey'].includes(sport)) return null;
 
   // Draw probability is estimated from historical outcomes only, never odds.
-  const rate = observedDrawRate(records);
+  const rate = Number.isFinite(suppliedDrawRate) ? suppliedDrawRate : observedDrawRate(records);
   if (rate == null || records.length < 20) return null;
   const ratingDiff = Math.abs((table.ratings.get(normalizeEntityName(teams.home)) ?? 1500) - (table.ratings.get(normalizeEntityName(teams.away)) ?? 1500));
   const draw = Math.max(0.03, Math.min(0.35, rate * (0.7 + 0.3 * Math.exp(-ratingDiff / 700))));
