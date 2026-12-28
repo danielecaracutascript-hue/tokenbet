@@ -26,3 +26,14 @@ The GitHub repository supplied for this work contains package version 2.4.0 and 
 ## Validation
 
 Automated tests cover normalized probabilities, insufficient-sample blocking, unsupported sports, non-mutation of input history, integration into the live prediction pipeline, and specialist walk-forward evaluation using synthetic final-score fixtures. A GitHub Actions run on the current branch head completed successfully: dependency installation (`npm ci`) and the full Node test command (`npm test`) both passed. The pull-request-triggered duplicate run is still queued; the successful push run validates the exact same head commit. This is a software test result, not evidence of predictive performance or production readiness.
+
+
+## V3.7.1 data-reconciliation hardening
+
+Provider observations may list the same event with home and away participants reversed. The reconciliation layer now converts final scores to the first observation's canonical participant orientation before comparing score signatures and result consensus. Winner identity is normalized to the participant key rather than relying on provider-specific outcome IDs. A regression test covers two independent feeds that report the same match with reversed home/away order.
+
+The new regression test is committed on the development branch. CI for the latest commit is running; its result must be checked before this change is treated as validated.
+
+## Provider licensing gate
+
+Technical reachability and a free endpoint do not establish commercial rights. The current source list is a technical candidate list, not a confirmed licensed production feed. In particular, Sofascore states that it does not supply sports data to bookmakers and that bookmakers should not rely on its site to verify bets. TheRundown's published plan terms distinguish internal use from commercial end-user display. Before enabling any feed for a commercial sportsbook, obtain and document rights for the exact data fields, caching, model training, public display, and settlement verification. Provider odds remain excluded from the proprietary probability model.
