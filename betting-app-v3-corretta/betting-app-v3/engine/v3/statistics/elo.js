@@ -1,6 +1,6 @@
 import { normalizeSport } from '../core/sport-registry.js';
 import { normalizeEntityName } from '../entities/canonicalize.js';
-import { getSourceConfig, normalizeSource } from '../data-intelligence/source-registry.js';
+import { getSourceConfig } from '../data-intelligence/source-registry.js';
 
 export const SPORT_ELO_CONFIG = Object.freeze({
   soccer: { scale: 400, k: 24, homeAdvantage: 55 },
@@ -52,7 +52,7 @@ function verifiedFinalScore(event, sport, result) {
   // structured score settlement path. A merely settled market is not proof
   // that liveScore contains a final score.
   const licensedHistoricalScore = event?.dataProvenance?.kind === 'licensed-historical-final-score' &&
-    normalizeSource(event?.source) === normalizeSource(event?.dataProvenance?.source) &&
+    event?.source === event?.dataProvenance?.source &&
     getSourceConfig(event?.source)?.permissions?.internalModeling === true;
   if (event?.settlement?.type !== 'auto-feed-score' && !licensedHistoricalScore) return null;
   const detail = String(event?.liveScore?.statusDetail || '').trim();
