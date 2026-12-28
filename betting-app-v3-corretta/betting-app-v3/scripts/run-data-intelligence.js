@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { reconcileEventCorpus } from '../engine/v3/data-intelligence/index.js';
 import { createInterface } from 'node:readline';
 
+console.log('[data-audit] Avvio audit...');
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const dbPath = path.join(root, 'db.json');
 const hasPrimaryDatabase = fs.existsSync(dbPath);
@@ -21,14 +22,20 @@ if (fs.existsSync(live2SportPath)) {
   const reader = createInterface({ input: fs.createReadStream(live2SportPath), crlfDelay: Infinity });
   for await (const line of reader) if (line.trim()) live2SportEvents.push(JSON.parse(line));
 }
+console.log('[data-audit] Feed caricati:', { primary: primaryEvents.length, therundown: rundownEvents.length, openfootball: openFootballEvents.length, live2sport: live2SportEvents.length });
 const internalFeedEvents = [...rundownEvents, ...openFootballEvents, ...live2SportEvents];
 const allEvents = [...primaryEvents, ...internalFeedEvents];
-const report = {
-  live: reconcileEventCorpus(allEvents, { mode: 'live' }),
-  historical: reconcileEventCorpus(allEvents, { mode: 'historical' }),
-};
+console.log(`[data-audit] Riconciliazione live avviata su ${allEvents.length} eventi...`);
+const live = reconcileEventCorpus(allEvents, { mode: 'live' });
+console.log(`[data-audit] Riconciliazione live completata: ${live.totals.reconciledMatches} match.`);
+console.log('[data-audit] Riconciliazione storica avviata...');
+const historical = reconcileEventCorpus(allEvents, { mode: 'historical' });
+console.log(`[data-audit] Riconciliazione storica completata: ${historical.totals.reconciledMatches} match.`);
+const report = { live, historical };
 report.inputSources = { primaryDatabaseEvents: primaryEvents.length, internalTheRundownEvents: rundownEvents.length, internalOpenFootballEvents: openFootballEvents.length, internalLive2SportDatasetEvents: live2SportEvents.length };
 const output = path.join(root, 'data', 'feeds', 'data-intelligence-report.json');
 fs.mkdirSync(path.dirname(output), { recursive: true });
+console.log('[data-audit] Scrittura report...');
 fs.writeFileSync(output, JSON.stringify(report, null, 2));
+console.log('[data-audit] Report scritto.');
 console.log(JSON.stringify({ primaryDatabaseAvailable: hasPrimaryDatabase, output, inputSources: report.inputSources, live: report.live.totals, historical: report.historical.totals, historicalBySource: report.historical.eligibleBySource }, null, 2));
