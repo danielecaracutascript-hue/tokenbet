@@ -11,7 +11,8 @@
     "engine:audit": "node scripts/audit-sports-data.js",
     "engine:data-audit": "node scripts/run-data-intelligence.js",
     "engine:collect:therundown": "node scripts/collect-therundown.js",
-    "engine:collect:openfootball": "node scripts/collect-openfootball.js"
+    "engine:collect:openfootball": "node scripts/collect-openfootball.js",
+    "engine:collect:live2sport": "node scripts/collect-live2sport-dataset.js"
   },
   "dependencies": {
     "express": "^4.21.2"
