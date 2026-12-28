@@ -25,7 +25,7 @@ export const DATA_SOURCES = Object.freeze({
   // TheRundown Free terms allow internal business/personal use, but not
   // display to end users. This is not permission to settle customer bets.
   therundown: {
-    label: 'TheRundown', role: 'sports-data', enabled: true, trust: 1,
+    label: 'TheRundown', role: 'sports-data', enabled: true, trust: 1, independenceGroup: 'therundown',
     licenseStatus: 'free-internal-use-only',
     limits: { dataPointsPerDay: 20000, dataPointsPerMonth: 200000, delayMinutes: 5 },
     publicSchedule: { maximumDelayMinutes: 30, lookbackDays: 7, upcomingDays: 6, includesOdds: false },
@@ -38,9 +38,9 @@ export const DATA_SOURCES = Object.freeze({
   // Separate 2026 snapshot is stated to be CC BY 4.0; historical training
   // only, with attribution. Never treated as a live result-verification feed.
   live2sport_dataset: {
-    label: 'Live2Sport 2026 Dataset', role: 'historical-training', enabled: true, trust: null,
+    label: 'Live2Sport 2026 Dataset', role: 'historical-training', enabled: true, trust: null, independenceGroup: 'live2sport-dataset',
     licenseStatus: 'cc-by-4.0-attribution-required',
-    permissions: policy({ internalModeling: true }),
+    permissions: policy({ internalModeling: true, historicalCrossCheck: true }),
     historicalTrainingOnly: true,
   },
 
@@ -53,31 +53,31 @@ export const DATA_SOURCES = Object.freeze({
 
   // Public-domain / openly licensed historical football results and match data.
   openfootball: {
-    label: 'OpenFootball football.json', role: 'historical-training', enabled: true, trust: null,
-    licenseStatus: 'cc0-1.0-public-domain', permissions: policy({ internalModeling: true }),
+    label: 'OpenFootball football.json', role: 'historical-training', enabled: true, trust: null, independenceGroup: 'openfootball-community',
+    licenseStatus: 'cc0-1.0-public-domain', permissions: policy({ internalModeling: true, historicalCrossCheck: true }),
     historicalTrainingOnly: true, attributionRequired: false,
   },
   footballcsv: {
-    label: 'football.csv', role: 'historical-training', enabled: true, trust: null,
-    licenseStatus: 'cc0-1.0-public-domain', permissions: policy({ internalModeling: true }),
+    label: 'football.csv', role: 'historical-training', enabled: true, trust: null, independenceGroup: 'openfootball-community',
+    licenseStatus: 'cc0-1.0-public-domain', permissions: policy({ internalModeling: true, historicalCrossCheck: true }),
     historicalTrainingOnly: true, attributionRequired: false,
   },
   schochastics_football: {
-    label: 'Schochastics football results', role: 'historical-training', enabled: true, trust: null,
-    licenseStatus: 'odc-by-1.0-attribution-required', permissions: policy({ internalModeling: true }),
+    label: 'Schochastics football results', role: 'historical-training', enabled: true, trust: null, independenceGroup: 'schochastics-aggregate',
+    licenseStatus: 'odc-by-1.0-attribution-required', permissions: policy({ internalModeling: true, historicalCrossCheck: true }),
     historicalTrainingOnly: true, attributionRequired: true,
   },
   wyscout_open: {
-    label: 'Wyscout open match events', role: 'historical-training', enabled: true, trust: null,
-    licenseStatus: 'cc-by-4.0-attribution-required', permissions: policy({ internalModeling: true }),
+    label: 'Wyscout open match events', role: 'historical-training', enabled: true, trust: null, independenceGroup: 'wyscout-original',
+    licenseStatus: 'cc-by-4.0-attribution-required', permissions: policy({ internalModeling: true, historicalCrossCheck: true }),
     historicalTrainingOnly: true, attributionRequired: true,
   },
 
   // Open datasets suitable for offline model research/training only.
   cricsheet: {
-    label: 'Cricsheet', role: 'historical-training', enabled: true, trust: null,
+    label: 'Cricsheet', role: 'historical-training', enabled: true, trust: null, independenceGroup: 'cricsheet-original',
     licenseStatus: 'odbl-attribution-or-cc-by-4.0-xml',
-    permissions: policy({ internalModeling: true }),
+    permissions: policy({ internalModeling: true, historicalCrossCheck: true }),
     historicalTrainingOnly: true,
   },
   statsbomb_open_data: { label: 'StatsBomb Open Data', role: 'research-only', enabled: false, trust: null, licenseStatus: 'research-use-terms-review-required', permissions: policy({}) },
