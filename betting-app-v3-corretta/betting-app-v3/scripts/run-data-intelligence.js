@@ -5,7 +5,9 @@ import { reconcileEventCorpus } from '../engine/v3/data-intelligence/index.js';
 import { createInterface } from 'node:readline';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const db = JSON.parse(fs.readFileSync(path.join(root, 'db.json'), 'utf8').replace(/^\uFEFF/, ''));
+const dbPath = path.join(root, 'db.json');
+const hasPrimaryDatabase = fs.existsSync(dbPath);
+const db = hasPrimaryDatabase ? JSON.parse(fs.readFileSync(dbPath, 'utf8').replace(/^\uFEFF/, '')) : { events: [] };
 const primaryEvents = Array.isArray(db.events) ? db.events : [];
 const feedPath = path.join(root, 'data', 'feeds', 'therundown-public.json');
 const feed = fs.existsSync(feedPath) ? JSON.parse(fs.readFileSync(feedPath, 'utf8')) : null;
@@ -29,4 +31,4 @@ report.inputSources = { primaryDatabaseEvents: primaryEvents.length, internalThe
 const output = path.join(root, 'data', 'feeds', 'data-intelligence-report.json');
 fs.mkdirSync(path.dirname(output), { recursive: true });
 fs.writeFileSync(output, JSON.stringify(report, null, 2));
-console.log(JSON.stringify({ output, inputSources: report.inputSources, live: report.live.totals, historical: report.historical.totals, historicalBySource: report.historical.eligibleBySource }, null, 2));
+console.log(JSON.stringify({ primaryDatabaseAvailable: hasPrimaryDatabase, output, inputSources: report.inputSources, live: report.live.totals, historical: report.historical.totals, historicalBySource: report.historical.eligibleBySource }, null, 2));
