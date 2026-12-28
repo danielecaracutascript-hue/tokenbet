@@ -86,9 +86,13 @@ export function normalizeTheRundownEvent(raw, { sportName, asOf, isFinalList = f
   const settledAt = status === 'settled' && asOf && Number.isFinite(Date.parse(asOf))
     ? new Date(asOf).toISOString()
     : null;
+  const threeWay = ['soccer', 'handball', 'rugby'].includes(sport);
+  const marketId = threeWay ? 'match_winner_1x2' : 'match_winner_2way';
   let winningOutcomeId = null;
-  if (status === 'settled' && hasScore) {
-    winningOutcomeId = scoreHome > scoreAway ? 'home' : scoreAway > scoreHome ? 'away' : 'draw';
+  if (status === 'settled' && hasScore && scoreHome !== scoreAway) {
+    winningOutcomeId = scoreHome > scoreAway ? 'home' : 'away';
+  } else if (status === 'settled' && hasScore && threeWay) {
+    winningOutcomeId = 'draw';
   }
   const score = hasScore
     ? { home: scoreHome, away: scoreAway, statusDetail: raw?.score?.event_status_detail ?? raw?.score?.event_status ?? '' }
@@ -111,13 +115,20 @@ export function normalizeTheRundownEvent(raw, { sportName, asOf, isFinalList = f
       settledAt,
       settlementTimestampSource: settledAt ? 'first_observed_final_snapshot' : null,
       winningOutcomeId,
-      outcomes: [
-        { id: 'home', label: `1 - ${home}` },
-        { id: 'draw', label: 'X - Draw' },
-        { id: 'away', label: `2 - ${away}` },
-      ],
+      marketId,
+      marketPeriod: sport === 'hockey' ? 'including_overtime_shootout' : (threeWay ? 'regulation' : 'match'),
+      outcomes: threeWay
+        ? [
+            { id: 'home', label: `1 - ${home}` },
+            { id: 'draw', label: 'X - Draw' },
+            { id: 'away', label: `2 - ${away}` },
+          ]
+        : [
+            { id: 'home', label: `1 - ${home}` },
+            { id: 'away', label: `2 - ${away}` },
+          ],
       meta: { home, away, sourceSportId: raw.sport_id ?? null },
-      liveScore: score,
+      liveScore: score ? { ...score, updatedAt: asOf && Number.isFinite(Date.parse(asOf)) ? new Date(asOf).toISOString() : null } : null,
       isLive: status === 'live',
       updatedAt: asOf && Number.isFinite(Date.parse(asOf)) ? new Date(asOf).toISOString() : null,
     },
