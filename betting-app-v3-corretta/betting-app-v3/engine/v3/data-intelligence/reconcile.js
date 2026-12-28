@@ -17,10 +17,22 @@ function weightedMode(values) {
 function resultSignature(result) {
   if (!result) return null;
   if (result.score) return `score:${result.score.home}-${result.score.away}`;
-  return result.winnerId ? `winner:${result.winnerId}` : null;
+  return result.winnerKey ? `winner:${result.winnerKey}` : null;
+}
+
+function scoreInCanonicalOrientation(item, canonical) {
+  if (!item.score?.final) return null;
+  if (item.homeKey === canonical.homeKey && item.awayKey === canonical.awayKey) {
+    return { home: item.score.home, away: item.score.away };
+  }
+  if (item.homeKey === canonical.awayKey && item.awayKey === canonical.homeKey) {
+    return { home: item.score.away, away: item.score.home };
+  }
+  return null;
 }
 
 function consensusFor(cluster) {
+  const canonical = cluster[0];
   const sources = [...new Set(cluster.map((x) => x.source))];
   const weights = cluster.map((x) => ({ value: x.startAt, weight: DATA_SOURCES[x.source].trust }));
   const startAt = weightedMode(weights)?.value ?? cluster[0].startAt;
@@ -41,9 +53,10 @@ function consensusFor(cluster) {
   const resultVerified = Boolean(top && top.sources.length >= 2 && !resultConflict);
   const scoreGroups = new Map();
   for (const item of cluster) {
-    if (!item.score?.final) continue;
-    const key = `${item.score.home}-${item.score.away}`;
-    const group = scoreGroups.get(key) ?? { score: { home: item.score.home, away: item.score.away }, sources: [] };
+    const normalizedScore = scoreInCanonicalOrientation(item, canonical);
+    if (!normalizedScore) continue;
+    const key = `${normalizedScore.home}-${normalizedScore.away}`;
+    const group = scoreGroups.get(key) ?? { score: normalizedScore, sources: [] };
     group.sources.push(item.source); scoreGroups.set(key, group);
   }
   const scoreCandidates = [...scoreGroups.values()].sort((a, b) => b.sources.length - a.sources.length);
