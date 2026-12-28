@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizeSource, normalizeObservation, canMatchObservations, reconcileEventCorpus } from '../engine/v3/data-intelligence/index.js';
+import { DATA_SOURCES, normalizeSource, normalizeObservation, canMatchObservations, reconcileEventCorpus } from '../engine/v3/data-intelligence/index.js';
 
 const TEST_SOURCE_REGISTRY = Object.fromEntries(['espn', 'sofascore', 'flashscore'].map((source) => [source, { enabled: true, trust: 1, permissions: { internalModeling: true, liveConsensus: true } }]));
 
