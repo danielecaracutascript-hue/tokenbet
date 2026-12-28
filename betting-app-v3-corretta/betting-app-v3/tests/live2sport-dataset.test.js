@@ -75,7 +75,7 @@ test('streaming dataset collector writes only compact odds-free JSONL events', a
   const csv = [
     'match_id,kickoff_utc,sport,league,country,home_team,away_team,final_score,home_score,away_score,outcome,odds_home,odds_draw,odds_away,tv_channels',
     '3598111,2026-01-01T05:00:00Z,basketball,KBL,South Korea,Goyang Sono Skygunners,Daegu KOGAS,70:69,70,69,H,1.7,,2.08,Some Channel',
-  ].join('\\n') + '\\n';
+  ].join('\n') + '\n';
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'l2s-import-'));
   const outputPath = path.join(directory, 'feed.jsonl');
   try {
@@ -84,7 +84,7 @@ test('streaming dataset collector writes only compact odds-free JSONL events', a
       outputPath,
       fetchImpl: async () => ({ ok: true, status: 200, body }),
     });
-    const [event] = fs.readFileSync(outputPath, 'utf8').trim().split('\\n').map((line) => JSON.parse(line));
+    const [event] = fs.readFileSync(outputPath, 'utf8').trim().split('\n').map((line) => JSON.parse(line));
     assert.equal(report.totals.rowsAccepted, 1);
     assert.equal(event.source, 'live2sport_dataset');
     assert.equal('odds_home' in event, false);
