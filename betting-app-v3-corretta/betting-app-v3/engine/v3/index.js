@@ -46,7 +46,7 @@ export function runShadowEngine(db, { includeBacktests = true, internalModelingE
     bySport,
     backtests,
     dataQuality: auditSportsData(db),
-    dataIntelligence: reconcileEventCorpus(modelingEvents),
+    dataIntelligence: { live: reconcileEventCorpus(modelingEvents), historical: reconcileEventCorpus(modelingEvents, { mode: 'historical' }) },
     predictions: predictions.slice(0, 5000),
   };
 }
