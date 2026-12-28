@@ -97,7 +97,6 @@ test('reversed provider home-away orientation is normalized before score consens
 
 
 test('production policy only allows TheRundown internal modeling, not display or bet settlement', () => {
-  const { DATA_SOURCES } = await import('../engine/v3/data-intelligence/source-registry.js');
   assert.equal(DATA_SOURCES.therundown.permissions.internalModeling, true);
   assert.equal(DATA_SOURCES.therundown.permissions.publicDisplay, false);
   assert.equal(DATA_SOURCES.therundown.permissions.betSettlement, false);
