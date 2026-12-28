@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { collectTheRundownSchedules, normalizeTheRundownEvent } from '../engine/v3/data-intelligence/collectors/therundown-public.js';
+import { trainingRecords } from '../engine/v3/statistics/elo.js';
 
 const fixture = {
   event_id: 'event-123',
@@ -25,6 +26,7 @@ test('TheRundown final event normalizes canonical teams and result without odds'
   assert.deepEqual(result.event.liveScore, { home: 118, away: 109, statusDetail: 'Final' });
   assert.equal('odds' in result.event, false);
   assert.equal('markets' in result.event, false);
+  assert.equal(trainingRecords([result.event], 'basketball').length, 1, 'normalized winner labels must be usable by internal model training');
 });
 
 test('TheRundown rejects events without explicit home/away identity', () => {
