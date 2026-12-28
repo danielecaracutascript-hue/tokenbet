@@ -59,3 +59,9 @@ test('collector downloads JSON seasons without odds and records missing league-s
 test('collector rejects invalid season input', async () => {
   await assert.rejects(() => collectOpenFootballHistory({ seasons: ['bad'], fetchImpl: async () => ({ ok: true, json: async () => ({}) }) }), /Invalid season/);
 });
+
+
+test('OpenFootball rejects impossible calendar dates and null score cells', () => {
+  assert.equal(normalizeOpenFootballMatch({ ...finalMatch, date: '2025-02-31' }, { season: '2024-25', leagueCode: 'it.1', leagueName: 'Serie A' }).valid, false);
+  assert.equal(normalizeOpenFootballMatch({ ...finalMatch, score: { ft: [null, 1] } }, { season: '2024-25', leagueCode: 'it.1', leagueName: 'Serie A' }).event.status, 'scheduled');
+});
