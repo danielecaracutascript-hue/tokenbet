@@ -36,7 +36,7 @@ Only a source explicitly enabled for internal modeling and live consensus can en
 
 - Added a TheRundown public schedule collector for all supported sports returned by its sports directory.
 - Added an OpenFootball CC0 collector for multi-season soccer results and fixtures.
-- Added a Live2Sport 2026 CC BY 4.0 CSV/GZIP importer covering 26 sports; it imports only match identity, timestamps, final scores and outcome, discarding odds/probabilities/broadcast data.
+- Added a Live2Sport 2026 CC BY 4.0 CSV/GZIP importer for the sports currently supported by TokenBet's sport registry. It imports only match identity, timestamps, final scores and outcome, discarding odds/probabilities/broadcast data; unsupported sport categories are rejected rather than mapped incorrectly.
 - Registered football.csv (CC0), Schochastics results (ODC-BY) and Wyscout open events (CC BY 4.0) as historical training sources.
 - It requests only the no-odds public schedule endpoint, never markets/prices.
 - It requires `THERUNDOWN_API_KEY`, throttles calls conservatively and stores output in `data/feeds/therundown-public.json`.
