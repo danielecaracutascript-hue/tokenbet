@@ -1,5 +1,5 @@
 import { normalizeSport } from '../../core/sport-registry.js';
-import { normalizeSource } from '../source-registry.js';
+
 
 const BASE_URL = 'https://therundown.io/api/v2';
 
@@ -164,43 +164,5 @@ export async function collectTheRundownSchedules({
     rejected,
     sources,
     totals: { sportsRequested: selected.length, eventsReceived: sources.reduce((sum, item) => sum + item.received, 0), eventsAccepted: events.length, eventsRejected: rejected.length },
-  };
-}
-
-
-function eventIdentity(event) {
-  const source = normalizeSource(event?.source) ?? String(event?.source ?? '').trim().toLowerCase();
-  const externalId = String(event?.externalId ?? event?.id ?? '').trim();
-  return source && externalId ? `${source}:${externalId}` : null;
-}
-
-/** Merge feed events without mutating or discarding any existing database rows. */
-export function mergeTheRundownFeed(database, report) {
-  if (!database || typeof database !== 'object' || Array.isArray(database)) {
-    throw new TypeError('A database object is required');
-  }
-  if (!Array.isArray(database.events)) throw new TypeError('Database must contain an events array');
-  if (!Array.isArray(report?.events)) throw new TypeError('Feed report must contain an events array');
-
-  const events = [...database.events];
-  const seen = new Set(events.map(eventIdentity).filter(Boolean));
-  let added = 0;
-  let duplicates = 0;
-  for (const event of report.events) {
-    const key = eventIdentity(event);
-    if (!key || seen.has(key)) {
-      duplicates += 1;
-      continue;
-    }
-    events.push(event);
-    seen.add(key);
-    added += 1;
-  }
-  return {
-    database: { ...database, events },
-    added,
-    duplicates,
-    before: database.events.length,
-    after: events.length,
   };
 }
