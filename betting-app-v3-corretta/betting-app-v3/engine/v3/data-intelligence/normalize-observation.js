@@ -31,8 +31,16 @@ export function normalizeObservation(event) {
   const status = String(event?.status ?? '').toLowerCase();
   const score = readScore(event);
   const settledAt = iso(event?.settledAt);
+  const winningOutcomeIndex = Array.isArray(event?.outcomes)
+    ? event.outcomes.findIndex((outcome) => outcome?.id === event?.winningOutcomeId)
+    : -1;
+  const winnerKey = winningOutcomeIndex === 0
+    ? normalizeEntityName(home)
+    : winningOutcomeIndex === event?.outcomes?.length - 1 && winningOutcomeIndex > 0
+      ? normalizeEntityName(away)
+      : null;
   const result = status === 'settled' && settledAt && Date.parse(settledAt) >= Date.parse(startAt)
-    ? { winnerId: event?.winningOutcomeId ?? null, score: score?.final ? { home: score.home, away: score.away } : null, settledAt }
+    ? { winnerKey, score: score?.final ? { home: score.home, away: score.away } : null, settledAt }
     : null;
   return {
     valid: true,
