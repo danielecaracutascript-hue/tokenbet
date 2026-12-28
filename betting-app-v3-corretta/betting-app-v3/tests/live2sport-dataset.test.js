@@ -56,3 +56,10 @@ test('licensed historical dataset scores can feed score models without being bet
   assert.deepEqual(record.score, { home: 70, away: 69 });
   assert.equal(result.settlement, undefined);
 });
+
+
+test('dataset importer rejects outcome and score contradictions', () => {
+  const result = normalizeLive2SportDatasetRow({ ...row, outcome: 'A' });
+  assert.equal(result.valid, false);
+  assert.equal(result.reason, 'outcome_score_conflict');
+});
