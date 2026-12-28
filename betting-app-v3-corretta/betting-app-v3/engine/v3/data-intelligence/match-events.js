@@ -21,15 +21,36 @@ export function canMatchObservations(a, b) {
   return Math.abs(Date.parse(a.startAt) - Date.parse(b.startAt)) <= SIX_HOURS;
 }
 
-/** Greedy deterministic clustering; each provider contributes at most one observation per cluster. */
+/**
+ * Greedy deterministic clustering. Indexing by sport and the unordered pair
+ * of participant keys avoids scanning unrelated matches (quadratic on large
+ * historical corpora). Matching rules and provider-per-cluster constraint stay
+ * unchanged.
+ */
 export function clusterObservations(observations) {
   const sorted = [...observations].sort((a, b) => Date.parse(a.startAt) - Date.parse(b.startAt) || a.source.localeCompare(b.source));
   const clusters = [];
+  const candidateClustersByParticipants = new Map();
+
   for (const observation of sorted) {
-    let target = clusters.find((cluster) => cluster.every((item) => item.source !== observation.source) && cluster.some((item) => canMatchObservations(item, observation)));
-    if (!target) { target = []; clusters.push(target); }
+    const participants = [observation.homeKey, observation.awayKey].sort();
+    const groupKey = JSON.stringify([observation.sport, ...participants]);
+    const candidates = candidateClustersByParticipants.get(groupKey) ?? [];
+
+    let target = candidates.find((cluster) =>
+      cluster.every((item) => item.source !== observation.source) &&
+      cluster.some((item) => canMatchObservations(item, observation))
+    );
+
+    if (!target) {
+      target = [];
+      clusters.push(target);
+      candidates.push(target);
+      candidateClustersByParticipants.set(groupKey, candidates);
+    }
     target.push(observation);
   }
+
   return clusters;
 }
 
