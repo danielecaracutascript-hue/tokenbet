@@ -83,11 +83,13 @@ export function normalizeLive2SportDatasetRow(row, { publishedAt = LIVE2SPORT_DA
     if (parsed) { homeScore = parsed.home; awayScore = parsed.away; }
   }
   const outcome = String(row.outcome ?? '').trim().toUpperCase();
-  const resolvedOutcome = ['H', 'D', 'A'].includes(outcome)
-    ? outcome
-    : homeScore != null && awayScore != null
-      ? homeScore > awayScore ? 'H' : homeScore < awayScore ? 'A' : 'D'
-      : null;
+  const scoreOutcome = homeScore != null && awayScore != null
+    ? homeScore > awayScore ? 'H' : homeScore < awayScore ? 'A' : 'D'
+    : null;
+  if (['H', 'D', 'A'].includes(outcome) && scoreOutcome && outcome !== scoreOutcome) {
+    return { valid: false, reason: 'outcome_score_conflict' };
+  }
+  const resolvedOutcome = ['H', 'D', 'A'].includes(outcome) ? outcome : scoreOutcome;
   if (!resolvedOutcome) return { valid: false, reason: 'missing_final_outcome' };
 
   const winningOutcomeId = resolvedOutcome === 'H' ? 'home' : resolvedOutcome === 'A' ? 'away' : 'draw';
