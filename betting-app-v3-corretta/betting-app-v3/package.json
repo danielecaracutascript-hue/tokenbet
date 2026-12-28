@@ -9,7 +9,8 @@
     "test": "node --test",
     "engine:shadow": "node scripts/run-engine-shadow.js",
     "engine:audit": "node scripts/audit-sports-data.js",
-    "engine:data-audit": "node scripts/run-data-intelligence.js"
+    "engine:data-audit": "node scripts/run-data-intelligence.js",
+    "engine:collect:therundown": "node scripts/collect-therundown.js"
   },
   "dependencies": {
     "express": "^4.21.2"
