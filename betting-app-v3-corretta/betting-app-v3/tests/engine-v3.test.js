@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { SPORTS, normalizeSport } from '../engine/v3/core/sport-registry.js';
 import { MODEL_REGISTRY } from '../engine/v3/core/model-registry.js';
 import { trainingRecords, buildEloTable } from '../engine/v3/statistics/elo.js';
-import { predictForSport } from '../engine/v3/models/index.js';
+import { predictForSport, predictAllOpenEvents } from '../engine/v3/models/index.js';
 import { SPORT_MODEL_PROFILES, probabilitiesForSport } from '../engine/v3/models/sport-models.js';
 import { applyMargin, pricePrediction } from '../engine/v3/pricing/pricing-engine.js';
 import { walkForwardBacktest } from '../engine/v3/backtesting/walk-forward.js';
@@ -256,4 +256,17 @@ test('model training excludes feeds without internal commercial-use permission',
   assert.equal(trainingRecords([match], 'soccer').length, 1, 'legacy TheRundown alias remains supported');
   match.source = 'live2sport_dataset';
   assert.equal(trainingRecords([match], 'soccer').length, 1, 'CC BY 4.0 historical dataset is permitted for internal training');
+});
+
+
+test('separate internal provider archive feeds model history without publishing its events', () => {
+  const history = [];
+  for (let i = 0; i < 120; i++) {
+    history.push(settled(`internal-${i}`, 'Alpha FC', 'Beta FC', i % 2 ? 'home' : 'away', `2025-${String(Math.floor(i / 28) + 1).padStart(2, '0')}-${String((i % 28) + 1).padStart(2, '0')}T00:00:00Z`));
+  }
+  const candidate = { ...openEvent('public-candidate'), startAt: '2026-06-01T12:00:00Z' };
+  const predictions = predictAllOpenEvents({ events: [candidate] }, { historyEvents: [...history, candidate] });
+  assert.equal(predictions.length, 1);
+  assert.equal(predictions[0].sampleSize, 120);
+  assert.equal(predictions[0].publishable, false);
 });
