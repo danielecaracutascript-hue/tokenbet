@@ -1,47 +1,47 @@
-# Data Intelligence V3.4 — report implementazione
+# Data Intelligence V3.8 — source policy and reconciliation
 
-## Implementato
+## Source policy implemented
 
-- Registry normalizzato per ESPN, Sofascore, Flashscore, TheRundown e Live2Sport (alias `real`/`rundown` ricondotto a TheRundown).
-- Normalizzazione in un contratto fattuale che esclude quote e prezzi.
-- Matching eventi cross-provider basato su sport, partecipanti, competizione e kickoff entro 6 ore.
-- Deduplicazione per provider all'interno di un cluster.
-- Consenso multi-fonte: almeno due provider distinti concordi per verificare un risultato.
-- Quarantena dei cluster con punteggi o risultati discordanti.
-- Report diagnostico e endpoint API read-only.
-- Integrazione nel report del motore shadow.
+A zero-cost endpoint is not automatically licensed for a commercial bookmaker. The runtime registry now separates:
+- internal model use;
+- live factual consensus;
+- public display;
+- bet settlement;
+- historical training-only data.
 
-## Audit sul database incluso
+Only a source explicitly enabled for internal modeling and live consensus can enter the operational reconciliation clusters. Public display and bet settlement remain separate permissions and are not granted by this registry.
 
-- Eventi esaminati: 6.474
-- Osservazioni normalizzate: 6.469
-- Osservazioni rifiutate: 5
-- Cluster riconciliati: 6.431
-- Cluster multi-fonte: 38
-- Cluster a fonte singola: 6.393
-- Risultati finali verificati multi-fonte: 0
-- Cluster in quarantena per conflitto: 0
+### Current source decisions
 
-### Osservazioni per provider (record esistenti)
+| Source | Free access / license evidence | Current runtime treatment |
+|---|---|---|
+| TheRundown | Free tier allows internal business/personal use; delayed schedules, scores and results; end-user display requires Pro | Enabled for internal factual modeling/consensus only; never public display or bet settlement |
+| Live2Sport API | Public API described for personal analytics, academic work and prototyping | Disabled for commercial bookmaker use |
+| Live2Sport 2026 dataset | Publisher states CC BY 4.0 | Historical model training only, attribution required; not live consensus |
+| football-data.org | Free tier: 12 competitions, delayed scores, fixtures/tables, 10 calls/min | Candidate only; commercial/model rights need confirmation |
+| API-Football | Free tier: 100 requests/day | Candidate only; commercial rights not confirmed |
+| TheSportsDB | Free API for development/testing; publishing app requires paid plan | Development/testing only |
+| OpenLigaDB | ODbL 1.0 data, but service terms describe hobby/specialist use and ask larger projects to contact operator | Disabled pending written commercial scope confirmation |
+| ESPN / Sofascore / Flashscore | Public web availability does not establish a licensed commercial feed; Sofascore expressly cautions against using it to verify bets | Retained for provenance only; excluded from consensus |
+| Cricsheet | ODbL attribution or CC BY 4.0 for XML | Historical cricket training only |
+| StatsBomb Open Data | Public research data with source-specific conditions | Research-only; excluded from commercial pipeline pending rights review |
+| Jeff Sackmann ATP/WTA | CC BY-NC-SA | Non-commercial research only; excluded |
+| The Odds API | Free tier is odds-oriented and narrowly limited | Explicitly excluded from factual results and probability inputs |
 
-- Live2Sport: 5.351
-- TheRundown (in DB `source=real`): 596
-- ESPN: 398
-- Flashscore: 124
-- Sofascore: 0
+## Reconciliation changes
 
-I 38 cluster multi-fonte sono abbinamenti tra record distinti, non 38 risultati verificati. Il database storico contiene pochissimi punteggi finali con timestamp coerenti e non offre conferme multi-fonte sufficienti per certificare risultati. Questo risultato non è stato aggirato abbassando la soglia.
+- Added source-level license and permission metadata.
+- Enforced policy before observations enter live consensus.
+- Added counts for valid, eligible, policy-excluded observations and per-source eligibility.
+- Kept the odds-free normalizer: bookmaker prices are not copied into factual observations.
+- Historical-only datasets cannot become live result-verification providers.
+- Tests can inject a test-only source registry to validate consensus mechanics without weakening production policy.
 
-## Test
+## Important limits
 
-- Suite complessiva: 24/24 superati.
-- Sintassi `server.js`: superata.
-- Sintassi entry point V3: superata.
-
-## Limiti non risolti in questa fase
-
-- Non è stata implementata una nuova chiamata di rete per provider: si riconciliano gli eventi che i collector già esistenti hanno scritto nel database.
-- Le fonti confluite in un record singolo dai vecchi sincronizzatori non sono ricostruibili a posteriori.
-- La reputazione iniziale dei provider è configurazione provvisoria; deve essere calibrata su dati adjudicati e non può essere trattata come statistica validata.
-- Non sono stati verificati i diritti di riutilizzo commerciale dei feed.
-- Nessun modello è promosso in produzione; il pricing rimane non pubblicabile.
+- This change is a policy gate and source inventory, not yet a set of new live API collectors.
+- Only TheRundown is currently approved by the reviewed free-tier terms for internal business use; the other candidates remain disabled until their commercial rights are clear.
+- No source in this registry is authorized to settle customer bets.
+- The free TheRundown plan is delayed and quota-limited; it cannot be treated as a real-time feed.
+- Provider trust weights are not statistically calibrated. The currently approved internal feed uses a neutral weight; no source is assigned a fabricated accuracy score.
+- Do not promote model outputs to production until multi-source data coverage, historical backtests, calibration and source rights are independently validated.
