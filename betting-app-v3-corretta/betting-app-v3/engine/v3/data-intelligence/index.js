@@ -4,3 +4,4 @@ export { canMatchObservations, clusterObservations, canonicalMatchKey } from './
 export { reconcileEventCorpus } from './reconcile.js';
 
 export { collectTheRundownSchedules, normalizeTheRundownEvent } from './collectors/therundown-public.js';
+export { collectOpenFootballHistory, normalizeOpenFootballMatch, OPENFOOTBALL_LEAGUES, DEFAULT_OPENFOOTBALL_SEASONS } from './collectors/openfootball.js';
