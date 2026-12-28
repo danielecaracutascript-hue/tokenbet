@@ -27,6 +27,7 @@ export const DATA_SOURCES = Object.freeze({
     label: 'TheRundown', role: 'sports-data', enabled: true, trust: 1,
     licenseStatus: 'free-internal-use-only',
     limits: { dataPointsPerDay: 20000, dataPointsPerMonth: 200000, delayMinutes: 5 },
+    publicSchedule: { maximumDelayMinutes: 30, lookbackDays: 7, upcomingDays: 6, includesOdds: false },
     permissions: policy({ internalModeling: true, liveConsensus: true }),
   },
 
