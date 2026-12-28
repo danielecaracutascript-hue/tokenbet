@@ -1,0 +1,27 @@
+name: TokenBet tests
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [engine-v3.7-specialist-models]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: betting-app-v3-corretta/betting-app-v3
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: betting-app-v3-corretta/betting-app-v3/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Run test suite
+        run: npm test
