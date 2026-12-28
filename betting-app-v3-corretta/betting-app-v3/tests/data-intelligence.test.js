@@ -79,3 +79,14 @@ test('settlement before kickoff is not accepted as a verified result', () => {
   const report = reconcileEventCorpus([bad]);
   assert.equal(report.totals.verifiedFinalResults, 0);
 });
+
+test('reversed provider home-away orientation is normalized before score consensus', () => {
+  const report = reconcileEventCorpus([
+    event({ id: '1', source: 'espn', home: 'AC Milan', away: 'Inter', score: { home: 2, away: 1 }, winner: 'home-win' }),
+    event({ id: '2', source: 'sofascore', home: 'Inter', away: 'AC Milan', score: { home: 1, away: 2 }, winner: 'away-win', startAt: '2026-12-20T20:05:00Z' }),
+  ]);
+  assert.equal(report.totals.reconciledMatches, 1);
+  assert.equal(report.totals.quarantinedConflicts, 0);
+  assert.equal(report.totals.verifiedFinalResults, 1);
+  assert.deepEqual(report.matches[0].verifiedScore, { home: 2, away: 1 });
+});
