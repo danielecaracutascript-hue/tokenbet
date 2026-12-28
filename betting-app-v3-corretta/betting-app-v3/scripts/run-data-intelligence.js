@@ -13,8 +13,12 @@ const openFootballPath = path.join(root, 'data', 'feeds', 'openfootball-history.
 const openFootballFeed = fs.existsSync(openFootballPath) ? JSON.parse(fs.readFileSync(openFootballPath, 'utf8')) : null;
 const openFootballEvents = Array.isArray(openFootballFeed?.events) ? openFootballFeed.events : [];
 const internalFeedEvents = [...rundownEvents, ...openFootballEvents];
-const report = reconcileEventCorpus([...primaryEvents, ...internalFeedEvents]);
+const allEvents = [...primaryEvents, ...internalFeedEvents];
+const report = {
+  live: reconcileEventCorpus(allEvents, { mode: 'live' }),
+  historical: reconcileEventCorpus(allEvents, { mode: 'historical' }),
+};
 report.inputSources = { primaryDatabaseEvents: primaryEvents.length, internalTheRundownEvents: rundownEvents.length, internalOpenFootballEvents: openFootballEvents.length };
 const output = path.join(root, 'data-intelligence-report.json');
 fs.writeFileSync(output, JSON.stringify(report, null, 2));
-console.log(JSON.stringify({ output, inputSources: report.inputSources, totals: report.totals, bySource: report.bySource, eligibleBySource: report.eligibleBySource }, null, 2));
+console.log(JSON.stringify({ output, inputSources: report.inputSources, live: report.live.totals, historical: report.historical.totals, historicalBySource: report.historical.eligibleBySource }, null, 2));
