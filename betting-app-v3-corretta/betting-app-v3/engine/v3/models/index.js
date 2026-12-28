@@ -84,8 +84,9 @@ export function predictForSport(event, allEvents) {
   return prediction;
 }
 
-export function predictAllOpenEvents(db) {
-  const allEvents = Array.isArray(db?.events) ? db.events : [];
-  const candidates = allEvents.filter((e) => ['open', 'live'].includes(e.status) && normalizeSport(e.sport) && !String(e.id || '').startsWith('ev_demo_'));
+export function predictAllOpenEvents(db, { historyEvents = null } = {}) {
+  const candidateEvents = Array.isArray(db?.events) ? db.events : [];
+  const allEvents = Array.isArray(historyEvents) ? historyEvents : candidateEvents;
+  const candidates = candidateEvents.filter((e) => ['open', 'live'].includes(e.status) && normalizeSport(e.sport) && !String(e.id || '').startsWith('ev_demo_'));
   return candidates.map((event) => predictForSport(event, allEvents)).filter(Boolean);
 }
