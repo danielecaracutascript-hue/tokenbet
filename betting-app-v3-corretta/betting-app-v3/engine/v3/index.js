@@ -4,8 +4,9 @@ import { predictAllOpenEvents } from './models/index.js';
 import { walkForwardBacktest } from './backtesting/walk-forward.js';
 import { auditSportsData } from './data-quality/audit.js';
 import { reconcileEventCorpus } from './data-intelligence/index.js';
+import { buildUniversalPricing } from './pricing/universal-pricing.js';
 
-export const ENGINE_VERSION = '3.7.0';
+export const ENGINE_VERSION = '3.8.0';
 export const ENGINE_MODE = 'shadow';
 
 export function runShadowEngine(db, { includeBacktests = true, internalModelingEvents = [], candidateEvents = [] } = {}) {
@@ -14,6 +15,16 @@ export function runShadowEngine(db, { includeBacktests = true, internalModelingE
   const externalCandidates = Array.isArray(candidateEvents) ? candidateEvents : [];
   const predictionDb = { ...db, events: [...events, ...externalCandidates] };
   const predictions = predictAllOpenEvents(predictionDb, { historyEvents: modelingEvents });
+  const pricingEvents = [...events.filter((event) => ['open', 'live'].includes(event.status)), ...externalCandidates];
+  const pricingEventById = new Map(pricingEvents.map((event) => [String(event.id), event]));
+  const pricingPredictions = predictions
+    .filter((prediction) => prediction.eligibleForShadow && prediction.probabilities)
+    .map((prediction) => {
+      const event = pricingEventById.get(String(prediction.eventId));
+      return event?.marketId ? { ...prediction, marketId: event.marketId } : null;
+    })
+    .filter(Boolean);
+  const pricing = buildUniversalPricing({ events: pricingEvents, predictions: pricingPredictions });
   const bySport = {};
   for (const [sport, config] of Object.entries(SPORTS)) {
     const sportEvents = events.filter((e) => normalizeSport(e.sport) === sport);
@@ -44,11 +55,16 @@ export function runShadowEngine(db, { includeBacktests = true, internalModelingE
       candidateEvents: predictions.length,
       shadowEligible: predictions.filter((p) => p.eligibleForShadow).length,
       blocked: predictions.filter((p) => !p.eligibleForShadow).length,
+      pricingEvents: pricing.eventCount,
+      pricingMarketRows: pricing.marketRows,
+      indicativeQuoteRows: pricing.quotedRows,
+      unavailableMarketRows: pricing.unavailableRows,
     },
     bySport,
     backtests,
     dataQuality: auditSportsData(db),
     dataIntelligence: { live: reconcileEventCorpus(modelingEvents), historical: reconcileEventCorpus(modelingEvents, { mode: 'historical' }) },
     predictions: predictions.slice(0, 5000),
+    pricing,
   };
 }
