@@ -8,9 +8,10 @@ import { reconcileEventCorpus } from './data-intelligence/index.js';
 export const ENGINE_VERSION = '3.7.0';
 export const ENGINE_MODE = 'shadow';
 
-export function runShadowEngine(db, { includeBacktests = true } = {}) {
+export function runShadowEngine(db, { includeBacktests = true, internalModelingEvents = [] } = {}) {
   const events = Array.isArray(db?.events) ? db.events : [];
-  const predictions = predictAllOpenEvents(db);
+  const modelingEvents = [...events, ...(Array.isArray(internalModelingEvents) ? internalModelingEvents : [])];
+  const predictions = predictAllOpenEvents(db, { historyEvents: modelingEvents });
   const bySport = {};
   for (const [sport, config] of Object.entries(SPORTS)) {
     const sportEvents = events.filter((e) => normalizeSport(e.sport) === sport);
@@ -26,7 +27,7 @@ export function runShadowEngine(db, { includeBacktests = true } = {}) {
     };
   }
   const backtests = {};
-  if (includeBacktests) for (const sport of Object.keys(SPORTS)) backtests[sport] = walkForwardBacktest(events, sport);
+  if (includeBacktests) for (const sport of Object.keys(SPORTS)) backtests[sport] = walkForwardBacktest(modelingEvents, sport);
   return {
     schemaVersion: 1,
     engineVersion: ENGINE_VERSION,
@@ -36,6 +37,8 @@ export function runShadowEngine(db, { includeBacktests = true } = {}) {
     summary: {
       supportedSports: Object.keys(SPORTS).length,
       totalEvents: events.length,
+      internalModelingEvents: modelingEvents.length - events.length,
+      modelHistoryEvents: modelingEvents.length,
       candidateEvents: predictions.length,
       shadowEligible: predictions.filter((p) => p.eligibleForShadow).length,
       blocked: predictions.filter((p) => !p.eligibleForShadow).length,
@@ -43,7 +46,7 @@ export function runShadowEngine(db, { includeBacktests = true } = {}) {
     bySport,
     backtests,
     dataQuality: auditSportsData(db),
-    dataIntelligence: reconcileEventCorpus(events),
+    dataIntelligence: reconcileEventCorpus(modelingEvents),
     predictions: predictions.slice(0, 5000),
   };
 }
