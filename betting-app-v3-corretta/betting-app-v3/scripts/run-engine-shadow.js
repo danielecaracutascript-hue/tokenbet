@@ -7,7 +7,8 @@ import { createInterface } from 'node:readline';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const dbPath = path.join(root, 'db.json');
-const db = JSON.parse(fs.readFileSync(dbPath, 'utf8').replace(/^\uFEFF/, ''));
+const hasPrimaryDatabase = fs.existsSync(dbPath);
+const db = hasPrimaryDatabase ? JSON.parse(fs.readFileSync(dbPath, 'utf8').replace(/^\uFEFF/, '')) : { events: [] };
 const feedPath = path.join(root, 'data', 'feeds', 'therundown-public.json');
 const feed = fs.existsSync(feedPath) ? JSON.parse(fs.readFileSync(feedPath, 'utf8')) : null;
 const rundownEvents = Array.isArray(feed?.events) ? feed.events : [];
@@ -23,4 +24,4 @@ if (fs.existsSync(live2SportPath)) {
 const internalModelingEvents = [...rundownEvents, ...openFootballEvents, ...live2SportEvents];
 const state = runShadowEngine(db, { internalModelingEvents });
 writeEngineState(path.join(root, 'engine-v3-state.json'), state);
-console.log(JSON.stringify({ engineVersion: state.engineVersion, mode: state.mode, summary: state.summary, internalModelingEvents: internalModelingEvents.length, rundownEvents: rundownEvents.length, openFootballEvents: openFootballEvents.length, live2SportEvents: live2SportEvents.length, updatedAt: state.updatedAt }, null, 2));
+console.log(JSON.stringify({ primaryDatabaseAvailable: hasPrimaryDatabase, engineVersion: state.engineVersion, mode: state.mode, summary: state.summary, internalModelingEvents: internalModelingEvents.length, rundownEvents: rundownEvents.length, openFootballEvents: openFootballEvents.length, live2SportEvents: live2SportEvents.length, updatedAt: state.updatedAt }, null, 2));
