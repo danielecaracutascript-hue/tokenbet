@@ -57,7 +57,7 @@ export function normalizeObservation(event) {
       source, sourceEventId: String(event.externalId ?? event.id), eventId: String(event.id), sport,
       competition, competitionLabel: String(event.league ?? event.category ?? ''),
       home, away, homeKey: normalizeEntityName(home), awayKey: normalizeEntityName(away),
-      startAt, status, isLive: status === 'live' || Boolean(event.isLive), score,
+      startAt, startAtPrecision: event?.startAtPrecision === 'date' ? 'date' : 'timestamp', status, isLive: status === 'live' || Boolean(event.isLive), score,
       result, observedAt: iso(event.updatedAt ?? event.syncedAt ?? event.createdAt) ?? new Date(0).toISOString(),
     },
   };
