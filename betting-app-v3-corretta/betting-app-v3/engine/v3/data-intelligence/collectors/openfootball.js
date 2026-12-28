@@ -20,7 +20,7 @@ export const DEFAULT_OPENFOOTBALL_SEASONS = Object.freeze([
 ]);
 
 function validDate(value) {
-  return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(`${value}T00:00:00Z));
+  return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(`${value}T00:00:00Z`));
 }
 
 export function normalizeOpenFootballMatch(match, { season, leagueCode, leagueName } = {}) {
