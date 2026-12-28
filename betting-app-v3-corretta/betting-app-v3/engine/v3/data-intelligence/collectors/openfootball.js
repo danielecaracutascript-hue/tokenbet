@@ -20,7 +20,9 @@ export const DEFAULT_OPENFOOTBALL_SEASONS = Object.freeze([
 ]);
 
 function validDate(value) {
-  return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(`${value}T00:00:00Z`));
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const timestamp = Date.parse(`${value}T00:00:00Z`);
+  return Number.isFinite(timestamp) && new Date(timestamp).toISOString().slice(0, 10) === value;
 }
 
 export function normalizeOpenFootballMatch(match, { season, leagueCode, leagueName } = {}) {
@@ -33,7 +35,7 @@ export function normalizeOpenFootballMatch(match, { season, leagueCode, leagueNa
 
   const fullTime = match?.score?.ft;
   const hasFinalScore = Array.isArray(fullTime) && fullTime.length === 2 &&
-    fullTime.every((value) => Number.isInteger(Number(value)) && Number(value) >= 0);
+    fullTime.every((value) => value != null && String(value).trim() !== '' && Number.isInteger(Number(value)) && Number(value) >= 0);
   const homeScore = hasFinalScore ? Number(fullTime[0]) : null;
   const awayScore = hasFinalScore ? Number(fullTime[1]) : null;
   const winningOutcomeId = !hasFinalScore ? null
