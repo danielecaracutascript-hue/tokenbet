@@ -15,7 +15,7 @@ Only a source explicitly enabled for internal modeling and live consensus can en
 
 | Source | Free access / license evidence | Current runtime treatment |
 |---|---|---|
-| TheRundown | Free tier allows internal business/personal use; delayed schedules, scores and results; end-user display requires Pro | Enabled for internal factual modeling/consensus only; never public display or bet settlement |
+| TheRundown | Free tier allows internal business/personal use; end-user display requires Pro. Public schedule endpoint returns a no-odds snapshot up to 30 minutes old, 7 days of finals and 6 days ahead | Enabled for internal factual modeling/consensus only; collector writes a separate archive; never public display or bet settlement |
 | Live2Sport API | Public API described for personal analytics, academic work and prototyping | Disabled for commercial bookmaker use |
 | Live2Sport 2026 dataset | Publisher states CC BY 4.0 | Historical model training only, attribution required; not live consensus |
 | football-data.org | Free tier: 12 competitions, delayed scores, fixtures/tables, 10 calls/min | Candidate only; commercial/model rights need confirmation |
@@ -28,6 +28,14 @@ Only a source explicitly enabled for internal modeling and live consensus can en
 | Jeff Sackmann ATP/WTA | CC BY-NC-SA | Non-commercial research only; excluded |
 | The Odds API | Free tier is odds-oriented and narrowly limited | Explicitly excluded from factual results and probability inputs |
 
+## Live collector
+
+- Added a TheRundown public schedule collector for all supported sports returned by its sports directory.
+- It requests only the no-odds public schedule endpoint, never markets/prices.
+- It requires `THERUNDOWN_API_KEY`, throttles calls conservatively and stores output in `data/feeds/therundown-public.json`.
+- The feed archive is separate from `db.json`; it is not exposed to end users and is not used to settle customer bets.
+- `npm run engine:collect:therundown` refreshes the archive. `npm run engine:data-audit` then includes it in the internal-only source reconciliation report.
+
 ## Reconciliation changes
 
 - Added source-level license and permission metadata.
@@ -35,6 +43,7 @@ Only a source explicitly enabled for internal modeling and live consensus can en
 - Added counts for valid, eligible, policy-excluded observations and per-source eligibility.
 - Kept the odds-free normalizer: bookmaker prices are not copied into factual observations.
 - Historical-only datasets cannot become live result-verification providers.
+- Model training now applies the same source permission gate; unapproved sources cannot enter Elo, Poisson or specialist-model history.
 - Tests can inject a test-only source registry to validate consensus mechanics without weakening production policy.
 
 ## Important limits
