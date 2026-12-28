@@ -50,6 +50,28 @@ export const DATA_SOURCES = Object.freeze({
   thesportsdb: { label: 'TheSportsDB', role: 'development-testing-only', enabled: false, trust: null, licenseStatus: 'free-plan-development-testing-only', permissions: policy({}) },
   openligadb: { label: 'OpenLigaDB', role: 'candidate-reference', enabled: false, trust: null, licenseStatus: 'odbl-1.0-commercial-scope-confirmation-required', permissions: policy({}) },
 
+  // Public-domain / openly licensed historical football results and match data.
+  openfootball: {
+    label: 'OpenFootball football.json', role: 'historical-training', enabled: true, trust: null,
+    licenseStatus: 'cc0-1.0-public-domain', permissions: policy({ internalModeling: true }),
+    historicalTrainingOnly: true, attributionRequired: false,
+  },
+  footballcsv: {
+    label: 'football.csv', role: 'historical-training', enabled: true, trust: null,
+    licenseStatus: 'cc0-1.0-public-domain', permissions: policy({ internalModeling: true }),
+    historicalTrainingOnly: true, attributionRequired: false,
+  },
+  schochastics_football: {
+    label: 'Schochastics football results', role: 'historical-training', enabled: true, trust: null,
+    licenseStatus: 'odc-by-1.0-attribution-required', permissions: policy({ internalModeling: true }),
+    historicalTrainingOnly: true, attributionRequired: true,
+  },
+  wyscout_open: {
+    label: 'Wyscout open match events', role: 'historical-training', enabled: true, trust: null,
+    licenseStatus: 'cc-by-4.0-attribution-required', permissions: policy({ internalModeling: true }),
+    historicalTrainingOnly: true, attributionRequired: true,
+  },
+
   // Open datasets suitable for offline model research/training only.
   cricsheet: {
     label: 'Cricsheet', role: 'historical-training', enabled: true, trust: null,
@@ -73,6 +95,10 @@ const ALIASES = new Map([
   ['api football', 'api_football'], ['api-football', 'api_football'],
   ['thesportsdb', 'thesportsdb'], ['the sports db', 'thesportsdb'],
   ['openligadb', 'openligadb'], ['open liga db', 'openligadb'],
+  ['openfootball', 'openfootball'], ['football.json', 'openfootball'],
+  ['footballcsv', 'footballcsv'], ['football.csv', 'footballcsv'],
+  ['schochastics', 'schochastics_football'], ['schochastics football', 'schochastics_football'],
+  ['wyscout', 'wyscout_open'], ['wyscout open data', 'wyscout_open'],
   ['cricsheet', 'cricsheet'], ['statsbomb', 'statsbomb_open_data'],
   ['statsbomb open data', 'statsbomb_open_data'],
   ['jeff sackmann', 'tennis_sackmann'], ['sackmann', 'tennis_sackmann'],
