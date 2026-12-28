@@ -9,6 +9,7 @@
 const policy = (values) => Object.freeze({
   internalModeling: false,
   liveConsensus: false,
+  historicalCrossCheck: false,
   publicDisplay: false,
   betSettlement: false,
   ...values,
@@ -28,7 +29,7 @@ export const DATA_SOURCES = Object.freeze({
     licenseStatus: 'free-internal-use-only',
     limits: { dataPointsPerDay: 20000, dataPointsPerMonth: 200000, delayMinutes: 5 },
     publicSchedule: { maximumDelayMinutes: 30, lookbackDays: 7, upcomingDays: 6, includesOdds: false },
-    permissions: policy({ internalModeling: true, liveConsensus: true }),
+    permissions: policy({ internalModeling: true, liveConsensus: true, historicalCrossCheck: true }),
   },
 
   // Public API is described for personal analytics, academic projects and
@@ -120,4 +121,10 @@ export function isSourceEligibleForLiveConsensus(value, sourceRegistry = DATA_SO
   const key = normalizeSource(value);
   const config = key ? sourceRegistry[key] : null;
   return Boolean(config?.enabled && config?.permissions?.internalModeling && config?.permissions?.liveConsensus);
+}
+
+export function isSourceEligibleForHistoricalCrossCheck(value, sourceRegistry = DATA_SOURCES) {
+  const key = normalizeSource(value);
+  const config = key ? sourceRegistry[key] : null;
+  return Boolean(config?.enabled && config?.permissions?.internalModeling && config?.permissions?.historicalCrossCheck);
 }
