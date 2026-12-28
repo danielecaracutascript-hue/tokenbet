@@ -8,10 +8,12 @@ import { reconcileEventCorpus } from './data-intelligence/index.js';
 export const ENGINE_VERSION = '3.7.0';
 export const ENGINE_MODE = 'shadow';
 
-export function runShadowEngine(db, { includeBacktests = true, internalModelingEvents = [] } = {}) {
+export function runShadowEngine(db, { includeBacktests = true, internalModelingEvents = [], candidateEvents = [] } = {}) {
   const events = Array.isArray(db?.events) ? db.events : [];
   const modelingEvents = [...events, ...(Array.isArray(internalModelingEvents) ? internalModelingEvents : [])];
-  const predictions = predictAllOpenEvents(db, { historyEvents: modelingEvents });
+  const externalCandidates = Array.isArray(candidateEvents) ? candidateEvents : [];
+  const predictionDb = { ...db, events: [...events, ...externalCandidates] };
+  const predictions = predictAllOpenEvents(predictionDb, { historyEvents: modelingEvents });
   const bySport = {};
   for (const [sport, config] of Object.entries(SPORTS)) {
     const sportEvents = events.filter((e) => normalizeSport(e.sport) === sport);
