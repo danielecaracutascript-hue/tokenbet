@@ -34,11 +34,20 @@ export function normalizeObservation(event) {
   const winningOutcomeIndex = Array.isArray(event?.outcomes)
     ? event.outcomes.findIndex((outcome) => outcome?.id === event?.winningOutcomeId)
     : -1;
-  const winnerKey = winningOutcomeIndex === 0
-    ? normalizeEntityName(home)
-    : winningOutcomeIndex === event?.outcomes?.length - 1 && winningOutcomeIndex > 0
-      ? normalizeEntityName(away)
-      : null;
+  const winningLabel = String(event?.outcomes?.[winningOutcomeIndex]?.label ?? '').toLowerCase();
+  const homeLabel = normalizeEntityName(home);
+  const awayLabel = normalizeEntityName(away);
+  const winnerKey = winningLabel.includes(homeLabel) || /^(home|home win|1)$/.test(winningLabel)
+    ? homeLabel
+    : winningLabel.includes(awayLabel) || /^(away|away win|2)$/.test(winningLabel)
+      ? awayLabel
+      : /^(draw|tie|x|pareggio)$/.test(winningLabel)
+        ? null
+        : winningOutcomeIndex === 0
+          ? homeLabel
+          : winningOutcomeIndex === 1 && event?.outcomes?.length >= 2
+            ? awayLabel
+            : null;
   const result = status === 'settled' && settledAt && Date.parse(settledAt) >= Date.parse(startAt)
     ? { winnerKey, score: score?.final ? { home: score.home, away: score.away } : null, settledAt }
     : null;
