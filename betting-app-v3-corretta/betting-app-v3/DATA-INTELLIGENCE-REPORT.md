@@ -44,6 +44,10 @@ Only a source explicitly enabled for internal modeling and live consensus can en
 
 ## Reconciliation changes
 
+- Separate `live` and `historical` reconciliation modes. Historical datasets can be compared without being promoted to live sources.
+- A result/score is marked verified only when at least two distinct source-independence groups agree; aliases or datasets in the same source family do not count twice.
+- Date-only historical results match timestamped feeds only on the same calendar date and are considered knowable at the conservative end-of-day boundary, preventing same-day look-ahead leakage.
+
 - Added source-level license and permission metadata.
 - Enforced policy before observations enter live consensus.
 - Added counts for valid, eligible, policy-excluded observations and per-source eligibility.
