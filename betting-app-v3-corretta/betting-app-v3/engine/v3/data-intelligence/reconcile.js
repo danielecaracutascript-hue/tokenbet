@@ -14,9 +14,12 @@ function weightedMode(values) {
   return [...buckets.values()].sort((a, b) => b.weight - a.weight)[0] ?? null;
 }
 
-function resultSignature(result) {
+function resultSignature(result, item, canonical) {
   if (!result) return null;
-  if (result.score) return `score:${result.score.home}-${result.score.away}`;
+  if (result.score) {
+    const score = scoreInCanonicalOrientation(item, canonical);
+    return score ? `score:${score.home}-${score.away}` : null;
+  }
   return result.winnerKey ? `winner:${result.winnerKey}` : null;
 }
 
@@ -39,7 +42,7 @@ function consensusFor(cluster) {
   const liveSources = cluster.filter((x) => x.isLive).map((x) => x.source);
   const resultGroups = new Map();
   for (const item of cluster) {
-    const signature = resultSignature(item.result);
+    const signature = resultSignature(item.result, item, canonical);
     if (!signature) continue;
     const group = resultGroups.get(signature) ?? { signature, result: item.result, sources: [], weight: 0 };
     group.sources.push(item.source);
