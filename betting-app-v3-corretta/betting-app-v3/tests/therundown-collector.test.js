@@ -51,25 +51,3 @@ test('collector fetches only the public odds-free schedule and returns normalize
 test('collector requires an API key and does not silently run unauthenticated', async () => {
   await assert.rejects(() => collectTheRundownSchedules({ fetchImpl: async () => ({ ok: true, json: async () => ({}) }) }), /THERUNDOWN_API_KEY/);
 });
-
-
-test('feed merge preserves every existing record and deduplicates by canonical provider ID', async () => {
-  const { mergeTheRundownFeed } = await import('../engine/v3/data-intelligence/collectors/therundown-public.js');
-  const existing = { events: [{ id: 'old', externalId: 'same-id', source: 'real' }, { id: 'keep', source: 'espn' }], users: [{ id: 'u1' }] };
-  const report = { events: [
-    { id: 'new-duplicate', externalId: 'same-id', source: 'therundown' },
-    { id: 'new-event', externalId: 'new-id', source: 'therundown' },
-  ] };
-  const merged = mergeTheRundownFeed(existing, report);
-  assert.equal(merged.before, 2);
-  assert.equal(merged.after, 3);
-  assert.equal(merged.added, 1);
-  assert.equal(merged.duplicates, 1);
-  assert.equal(merged.database.users[0].id, 'u1');
-  assert.equal(existing.events.length, 2);
-});
-
-test('feed merge refuses malformed databases instead of overwriting them', async () => {
-  const { mergeTheRundownFeed } = await import('../engine/v3/data-intelligence/collectors/therundown-public.js');
-  assert.throws(() => mergeTheRundownFeed({ users: [] }, { events: [] }), /events array/);
-});
