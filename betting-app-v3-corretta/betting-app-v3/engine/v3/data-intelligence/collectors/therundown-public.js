@@ -71,6 +71,9 @@ export function normalizeTheRundownEvent(raw, { sportName, asOf } = {}) {
     ? { home: scoreHome, away: scoreAway, statusDetail: raw?.score?.event_status_detail ?? raw?.score?.event_status ?? '' }
     : null;
 
+  const leagueLabel = String(raw?.schedule?.event_headline ?? sportName ?? '').trim();
+  const leagueKey = leagueLabel.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
   return {
     valid: true,
     event: {
@@ -78,8 +81,8 @@ export function normalizeTheRundownEvent(raw, { sportName, asOf } = {}) {
       externalId: String(raw.event_id),
       source: 'therundown',
       sport,
-      league: String(raw?.schedule?.event_headline ?? raw?.schedule?.event_name ?? sportName ?? ''),
-      leagueKey: `therundown-${raw.sport_id ?? 'unknown'}`,
+      league: leagueLabel,
+      leagueKey,
       status,
       startAt,
       settledAt,
