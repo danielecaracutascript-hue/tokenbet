@@ -1,5 +1,6 @@
 import { normalizeSport } from '../core/sport-registry.js';
 import { normalizeEntityName } from '../entities/canonicalize.js';
+import { getSourceConfig } from '../data-intelligence/source-registry.js';
 
 export const SPORT_ELO_CONFIG = Object.freeze({
   soccer: { scale: 400, k: 24, homeAdvantage: 55 },
@@ -50,14 +51,17 @@ function verifiedFinalScore(event, sport, result) {
   // Score-derived models only consume explicit final-score states from the
   // structured score settlement path. A merely settled market is not proof
   // that liveScore contains a final score.
-  if (event?.settlement?.type !== 'auto-feed-score') return null;
+  const licensedHistoricalScore = event?.dataProvenance?.kind === 'licensed-historical-final-score' &&
+    event?.source === event?.dataProvenance?.source &&
+    getSourceConfig(event?.source)?.permissions?.internalModeling === true;
+  if (event?.settlement?.type !== 'auto-feed-score' && !licensedHistoricalScore) return null;
   const detail = String(event?.liveScore?.statusDetail || '').trim();
   const terminal = /^(?:FT|AET|PEN|FINAL|FINAL\/OT|FINAL\/SO|GAME OVER|MATCH FINISHED|FULL TIME|FINISHED|ENDED)$/i.test(detail)
     || /\b(?:full time|match finished|game over|final)\b/i.test(detail);
   if (!terminal) return null;
   const home = Number(event?.liveScore?.home);
   const away = Number(event?.liveScore?.away);
-  const scoreLimit = ({ soccer: 15, basketball: 250, hockey: 20, football: 100 })[sport];
+  const scoreLimit = ({ soccer: 15, basketball: 250, hockey: 20, football: 100, volleyball: 5, handball: 100, tennis: 5, baseball: 100, cricket: 1000, rugby: 150, darts: 100, snooker: 50, table_tennis: 7, esports: 1000 })[sport];
   if (!scoreLimit || !Number.isInteger(home) || !Number.isInteger(away) || home < 0 || away < 0 || home > scoreLimit || away > scoreLimit) return null;
   const scoreResult = home > away ? 1 : home < away ? 0 : 0.5;
   if (scoreResult !== result) return null;
@@ -66,8 +70,12 @@ function verifiedFinalScore(event, sport, result) {
 
 export function trainingRecords(events, sport) {
   if (!sport || !SPORT_ELO_CONFIG[sport]) return [];
-  return (events || []).filter((event) => normalizeSport(event.sport) === sport && event.status === 'settled' &&
-    !String(event.id || '').startsWith('ev_demo_') && event.source !== 'custom')
+  return (events || []).filter((event) => {
+    const sourcePolicy = getSourceConfig(event?.source)?.permissions;
+    return normalizeSport(event.sport) === sport && event.status === 'settled' &&
+      !String(event.id || '').startsWith('ev_demo_') && event.source !== 'custom' &&
+      sourcePolicy?.internalModeling === true;
+  })
     .map((event) => {
       const teams = participantNames(event);
       const result = resultFromEvent(event);

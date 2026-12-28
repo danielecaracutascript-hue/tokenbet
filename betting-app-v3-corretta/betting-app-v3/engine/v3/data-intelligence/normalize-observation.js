@@ -31,8 +31,25 @@ export function normalizeObservation(event) {
   const status = String(event?.status ?? '').toLowerCase();
   const score = readScore(event);
   const settledAt = iso(event?.settledAt);
+  const winningOutcomeIndex = Array.isArray(event?.outcomes)
+    ? event.outcomes.findIndex((outcome) => outcome?.id === event?.winningOutcomeId)
+    : -1;
+  const winningLabel = String(event?.outcomes?.[winningOutcomeIndex]?.label ?? '').toLowerCase();
+  const homeLabel = normalizeEntityName(home);
+  const awayLabel = normalizeEntityName(away);
+  const winnerKey = winningLabel.includes(homeLabel) || /^(home|home win|1)$/.test(winningLabel)
+    ? homeLabel
+    : winningLabel.includes(awayLabel) || /^(away|away win|2)$/.test(winningLabel)
+      ? awayLabel
+      : /^(draw|tie|x|pareggio)$/.test(winningLabel)
+        ? null
+        : winningOutcomeIndex === 0
+          ? homeLabel
+          : winningOutcomeIndex === 1 && event?.outcomes?.length >= 2
+            ? awayLabel
+            : null;
   const result = status === 'settled' && settledAt && Date.parse(settledAt) >= Date.parse(startAt)
-    ? { winnerId: event?.winningOutcomeId ?? null, score: score?.final ? { home: score.home, away: score.away } : null, settledAt }
+    ? { winnerKey, score: score?.final ? { home: score.home, away: score.away } : null, settledAt }
     : null;
   return {
     valid: true,
@@ -40,7 +57,7 @@ export function normalizeObservation(event) {
       source, sourceEventId: String(event.externalId ?? event.id), eventId: String(event.id), sport,
       competition, competitionLabel: String(event.league ?? event.category ?? ''),
       home, away, homeKey: normalizeEntityName(home), awayKey: normalizeEntityName(away),
-      startAt, status, isLive: status === 'live' || Boolean(event.isLive), score,
+      startAt, startAtPrecision: event?.startAtPrecision === 'date' ? 'date' : 'timestamp', status, isLive: status === 'live' || Boolean(event.isLive), score,
       result, observedAt: iso(event.updatedAt ?? event.syncedAt ?? event.createdAt) ?? new Date(0).toISOString(),
     },
   };

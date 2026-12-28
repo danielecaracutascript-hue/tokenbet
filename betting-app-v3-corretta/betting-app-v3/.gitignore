@@ -1,0 +1,10 @@
+# Local application data and secrets
+node_modules/
+.env
+.env.*
+!.env.example
+db.json
+data/feeds/
+engine-v3-state.json
+*.tmp
+.DS_Store

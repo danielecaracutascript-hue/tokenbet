@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { SPORTS, normalizeSport } from '../engine/v3/core/sport-registry.js';
 import { MODEL_REGISTRY } from '../engine/v3/core/model-registry.js';
 import { trainingRecords, buildEloTable } from '../engine/v3/statistics/elo.js';
-import { predictForSport } from '../engine/v3/models/index.js';
+import { predictForSport, predictAllOpenEvents } from '../engine/v3/models/index.js';
 import { SPORT_MODEL_PROFILES, probabilitiesForSport } from '../engine/v3/models/sport-models.js';
 import { applyMargin, pricePrediction } from '../engine/v3/pricing/pricing-engine.js';
 import { walkForwardBacktest } from '../engine/v3/backtesting/walk-forward.js';
@@ -14,7 +14,7 @@ function settled(id, home, away, winner, date, sport = 'soccer') {
     ? [{ id: `${id}-h`, label: `1 - ${home}` }, { id: `${id}-x`, label: 'X - Pareggio' }, { id: `${id}-a`, label: `2 - ${away}` }]
     : [{ id: `${id}-h`, label: home }, { id: `${id}-a`, label: away }];
   const winningOutcomeId = winner === 'draw' ? `${id}-x` : winner === 'home' ? `${id}-h` : `${id}-a`;
-  return { id, sport, status: 'settled', source: 'test', title: `${home} vs ${away}`, meta: { home, away }, outcomes, winningOutcomeId, startAt: date, settledAt: new Date(Date.parse(date) + 2 * 60 * 60 * 1000).toISOString() };
+  return { id, sport, status: 'settled', source: 'therundown', title: `${home} vs ${away}`, meta: { home, away }, outcomes, winningOutcomeId, startAt: date, settledAt: new Date(Date.parse(date) + 2 * 60 * 60 * 1000).toISOString() };
 }
 
 function openEvent(id = 'next') {
@@ -77,7 +77,7 @@ test('shadow engine reports all sports and keeps production publishing disabled'
   assert.equal(state.summary.supportedSports, 15);
   assert.equal(state.mode, 'shadow');
   assert.equal(state.policy.productionPublishingEnabled, false);
-  assert.equal(state.engineVersion, '3.4.0');
+  assert.equal(state.engineVersion, '3.7.0');
   assert.equal(state.dataQuality.totals.supportedSports, 15);
   assert.equal(state.predictions[0].publishable, false);
 });
@@ -93,7 +93,7 @@ test('prediction excludes results dated after the event (no temporal leakage)', 
   const withFutureLeakTrap = predictForSport(event, [...history, future, event]);
   assert.deepEqual(withFutureLeakTrap.probabilities, baseline.probabilities);
   assert.equal(withFutureLeakTrap.trainingCutoff, '2026-06-01T12:00:00.000Z');
-  assert.equal(withFutureLeakTrap.modelVersion, 3);
+  assert.equal(withFutureLeakTrap.modelVersion, 4);
 });
 
 test('prediction is blocked when event timestamp is missing', () => {
@@ -191,4 +191,82 @@ test('soccer Poisson model refuses insufficient league history or team samples',
   assert.equal(result.ready, false);
   assert.equal(poissonPmf(1.5, 0) > 0, true);
   assert.equal(poissonPmf(-1, 0), 0);
+});
+
+
+function scoredBasketballHistory(count = 120) {
+  return Array.from({ length: count }, (_, i) => {
+    const alphaHome = i % 2 === 0;
+    const home = alphaHome ? 'Alpha' : 'Beta';
+    const away = alphaHome ? 'Beta' : 'Alpha';
+    const event = settled(
+      `score-${i}`,
+      home,
+      away,
+      alphaHome ? 'home' : 'away',
+      new Date(Date.UTC(2025, 0, 1 + i)).toISOString(),
+      'basketball',
+    );
+    event.settlement = { type: 'auto-feed-score' };
+    event.liveScore = {
+      home: alphaHome ? 110 : 90,
+      away: alphaHome ? 90 : 110,
+      statusDetail: 'FINAL',
+    };
+    return event;
+  });
+}
+
+test('score-margin specialist is wired into the live prediction pipeline using final scores only', () => {
+  const history = scoredBasketballHistory();
+  const target = {
+    ...settled('target-basket', 'Alpha', 'Beta', 'home', '2026-01-01T12:00:00.000Z', 'basketball'),
+    status: 'open',
+    winningOutcomeId: undefined,
+    settledAt: undefined,
+    settlement: undefined,
+    liveScore: undefined,
+  };
+  const prediction = predictForSport(target, [...history, target]);
+  assert.equal(prediction.specialistModel.ready, true);
+  assert.equal(prediction.specialistModel.algorithm, 'verified-score-margin-normal-v1');
+  assert.equal(prediction.modelProfile.activeAlgorithm, 'verified-score-margin-normal-v1');
+  assert.ok(prediction.probabilities[0] > prediction.probabilities[1]);
+  assert.equal(prediction.publishable, false);
+});
+
+test('score-margin specialist receives only pre-event settled scores in walk-forward evaluation', () => {
+  const result = walkForwardBacktest(scoredBasketballHistory(), 'basketball');
+  assert.ok(result.specialist.count > 0);
+  assert.equal(result.specialist.model, 'verified-score-margin-normal-v1');
+  assert.ok(Number.isFinite(result.specialist.metrics.brier));
+  assert.ok(Number.isFinite(result.specialist.metrics.logLoss));
+});
+
+
+test('model training excludes feeds without internal commercial-use permission', () => {
+  const match = settled('source-policy', 'Alpha FC', 'Beta FC', 'home', '2026-01-01T12:00:00Z');
+  for (const source of ['espn', 'sofascore', 'flashscore', 'live2sport', 'thesportsdb', 'unknown-source']) {
+    match.source = source;
+    assert.equal(trainingRecords([match], 'soccer').length, 0, `${source} must not enter commercial model training`);
+  }
+  match.source = 'therundown';
+  assert.equal(trainingRecords([match], 'soccer').length, 1);
+  match.source = 'real';
+  assert.equal(trainingRecords([match], 'soccer').length, 1, 'legacy TheRundown alias remains supported');
+  match.source = 'live2sport_dataset';
+  assert.equal(trainingRecords([match], 'soccer').length, 1, 'CC BY 4.0 historical dataset is permitted for internal training');
+});
+
+
+test('separate internal provider archive feeds model history without publishing its events', () => {
+  const history = [];
+  for (let i = 0; i < 120; i++) {
+    history.push(settled(`internal-${i}`, 'Alpha FC', 'Beta FC', i % 2 ? 'home' : 'away', `2025-${String(Math.floor(i / 28) + 1).padStart(2, '0')}-${String((i % 28) + 1).padStart(2, '0')}T00:00:00Z`));
+  }
+  const candidate = { ...openEvent('public-candidate'), startAt: '2026-06-01T12:00:00Z' };
+  const predictions = predictAllOpenEvents({ events: [candidate] }, { historyEvents: [...history, candidate] });
+  assert.equal(predictions.length, 1);
+  assert.equal(predictions[0].sampleSize, 120);
+  assert.equal(predictions[0].publishable, false);
 });

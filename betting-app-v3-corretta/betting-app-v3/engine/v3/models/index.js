@@ -5,6 +5,7 @@ import { buildEloTable, participantNames, trainingRecords } from '../statistics/
 import { modelProfile, probabilitiesForSport } from './sport-models.js';
 import { normalizeEntityName } from '../entities/canonicalize.js';
 import { predictSoccerPoisson } from './soccer-poisson.js';
+import { predictScoreMargin } from './score-distribution.js';
 
 const MIN_TEAM_HISTORY = 5;
 const MIN_SPORT_HISTORY = 50;
@@ -43,7 +44,15 @@ export function predictForSport(event, allEvents) {
   const outcomeCount = Array.isArray(event.outcomes) ? event.outcomes.length : 0;
   let probabilities = null;
   let activeAlgorithm = 'elo-baseline';
-  if (sport === 'soccer' && outcomeCount === 3) {
+  if (['basketball', 'hockey', 'football'].includes(sport) && outcomeCount === 2) {
+    const specialized = predictScoreMargin({ sport, records, home: teams.home, away: teams.away });
+    if (specialized.ready) {
+      probabilities = specialized.probabilities;
+      activeAlgorithm = specialized.algorithm;
+    } else {
+      probabilities = probabilitiesForSport({ sport, teams, table, records, outcomeCount });
+    }
+  } else if (sport === 'soccer' && outcomeCount === 3) {
     const specialized = predictSoccerPoisson({
       records,
       league: event.leagueKey || event.league || event.category,
@@ -67,12 +76,17 @@ export function predictForSport(event, allEvents) {
   }
   const prediction = makePrediction({ event, sport, model: definition, probabilities, sampleSize: records.length, teamSamples, reasons });
   prediction.modelProfile = { ...modelProfile(sport), activeAlgorithm };
+  if (['basketball', 'hockey', 'football'].includes(sport) && outcomeCount === 2) {
+    const readiness = predictScoreMargin({ sport, records, home: teams.home, away: teams.away });
+    prediction.specialistModel = { ready: readiness.ready, algorithm: readiness.algorithm || null, reason: readiness.reason || null, scoreSamples: readiness.scoreSamples || null };
+  }
   prediction.trainingCutoff = context.cutoff ? new Date(context.cutoff).toISOString() : null;
   return prediction;
 }
 
-export function predictAllOpenEvents(db) {
-  const allEvents = Array.isArray(db?.events) ? db.events : [];
-  const candidates = allEvents.filter((e) => ['open', 'live'].includes(e.status) && normalizeSport(e.sport) && !String(e.id || '').startsWith('ev_demo_'));
+export function predictAllOpenEvents(db, { historyEvents = null } = {}) {
+  const candidateEvents = Array.isArray(db?.events) ? db.events : [];
+  const allEvents = Array.isArray(historyEvents) ? historyEvents : candidateEvents;
+  const candidates = candidateEvents.filter((e) => ['open', 'live'].includes(e.status) && normalizeSport(e.sport) && !String(e.id || '').startsWith('ev_demo_'));
   return candidates.map((event) => predictForSport(event, allEvents)).filter(Boolean);
 }

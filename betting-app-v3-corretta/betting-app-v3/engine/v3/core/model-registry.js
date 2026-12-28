@@ -6,7 +6,7 @@ export const MODEL_REGISTRY = Object.freeze(Object.fromEntries(
   Object.entries(SPORTS).map(([sport, config]) => [sport, Object.freeze({
     sport,
     id: config.model,
-    version: 3,
+    version: 4,
     lifecycle: 'development',
     publishable: false,
     requiresWalkForwardValidation: true,
