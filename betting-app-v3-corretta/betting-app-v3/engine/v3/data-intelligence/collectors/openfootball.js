@@ -114,7 +114,7 @@ export async function collectOpenFootballHistory({
         const rows = Array.isArray(payload?.matches) ? payload.matches : [];
         let accepted = 0;
         for (const row of rows) {
-          const normalized = normalizeOpenFootballMatch(row, { season, leagueCode, leagueName: payload?.name || leagueName });
+          const normalized = normalizeOpenFootballMatch(row, { season, leagueCode, leagueName: leagueName });
           if (normalized.valid) {
             events.push(normalized.event);
             accepted += 1;
