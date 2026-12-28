@@ -5,3 +5,4 @@ export { reconcileEventCorpus } from './reconcile.js';
 
 export { collectTheRundownSchedules, normalizeTheRundownEvent } from './collectors/therundown-public.js';
 export { collectOpenFootballHistory, normalizeOpenFootballMatch, OPENFOOTBALL_LEAGUES, DEFAULT_OPENFOOTBALL_SEASONS } from './collectors/openfootball.js';
+export { collectLive2SportDataset, normalizeLive2SportDatasetRow, parseCsvLine, LIVE2SPORT_DATASET_URL, LIVE2SPORT_DATASET_PUBLISHED_AT } from './collectors/live2sport-dataset.js';
