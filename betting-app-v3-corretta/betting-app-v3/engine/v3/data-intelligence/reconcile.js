@@ -1,4 +1,4 @@
-import { DATA_SOURCES } from './source-registry.js';
+import { DATA_SOURCES, isSourceEligibleForLiveConsensus } from './source-registry.js';
 import { normalizeObservation } from './normalize-observation.js';
 import { clusterObservations, canonicalMatchKey } from './match-events.js';
 
@@ -34,10 +34,10 @@ function scoreInCanonicalOrientation(item, canonical) {
   return null;
 }
 
-function consensusFor(cluster) {
+function consensusFor(cluster, sourceRegistry) {
   const canonical = cluster[0];
   const sources = [...new Set(cluster.map((x) => x.source))];
-  const weights = cluster.map((x) => ({ value: x.startAt, weight: DATA_SOURCES[x.source].trust }));
+  const weights = cluster.map((x) => ({ value: x.startAt, weight: sourceRegistry[x.source]?.trust ?? 1 }));
   const startAt = weightedMode(weights)?.value ?? cluster[0].startAt;
   const liveSources = cluster.filter((x) => x.isLive).map((x) => x.source);
   const resultGroups = new Map();
@@ -46,7 +46,7 @@ function consensusFor(cluster) {
     if (!signature) continue;
     const group = resultGroups.get(signature) ?? { signature, result: item.result, sources: [], weight: 0 };
     group.sources.push(item.source);
-    group.weight += DATA_SOURCES[item.source].trust;
+    group.weight += sourceRegistry[item.source]?.trust ?? 1;
     resultGroups.set(signature, group);
   }
   const resultCandidates = [...resultGroups.values()].sort((a, b) => b.weight - a.weight);
@@ -78,29 +78,53 @@ function consensusFor(cluster) {
   };
 }
 
-/** Reconcile the existing event corpus without mutating it. */
-export function reconcileEventCorpus(events = []) {
+/**
+ * Reconcile factual events without mutating the source corpus.
+ * The production registry is licence-gated. Tests may inject an isolated
+ * source registry; historical-only datasets never enter live consensus.
+ */
+export function reconcileEventCorpus(events = [], { sourceRegistry = DATA_SOURCES } = {}) {
   const accepted = [];
+  const eligible = [];
   const rejected = [];
+  const excludedByPolicy = [];
   for (const event of events) {
     const normalized = normalizeObservation(event);
-    if (normalized.valid) accepted.push(normalized.observation);
-    else rejected.push({ eventId: event?.id ?? null, reasons: normalized.reasons });
+    if (!normalized.valid) {
+      rejected.push({ eventId: event?.id ?? null, reasons: normalized.reasons });
+      continue;
+    }
+    accepted.push(normalized.observation);
+    if (isSourceEligibleForLiveConsensus(normalized.observation.source, sourceRegistry)) {
+      eligible.push(normalized.observation);
+    } else {
+      excludedByPolicy.push({ eventId: event?.id ?? null, source: normalized.observation.source, reason: 'source_not_licensed_for_live_consensus' });
+    }
   }
-  const clusters = clusterObservations(accepted);
-  const matches = clusters.map(consensusFor).sort((a, b) => b.consensusScore - a.consensusScore);
-  const bySource = Object.fromEntries(Object.keys(DATA_SOURCES).map((source) => [source, accepted.filter((x) => x.source === source).length]));
+  const clusters = clusterObservations(eligible);
+  const matches = clusters.map((cluster) => consensusFor(cluster, sourceRegistry)).sort((a, b) => b.consensusScore - a.consensusScore);
+  const bySource = Object.fromEntries(Object.keys(sourceRegistry).map((source) => [source, accepted.filter((x) => x.source === source).length]));
+  const eligibleBySource = Object.fromEntries(Object.keys(sourceRegistry).map((source) => [source, eligible.filter((x) => x.source === source).length]));
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     generatedAt: new Date().toISOString(),
-    policy: { providerOddsUsed: false, minimumIndependentSourcesForVerifiedResult: 2, conflictsAreQuarantined: true },
+    policy: {
+      providerOddsUsed: false,
+      sourcePolicyEnforced: true,
+      minimumIndependentSourcesForVerifiedResult: 2,
+      conflictsAreQuarantined: true,
+      liveConsensusRequiresInternalModelingAndLiveConsensusPermission: true,
+      publicDisplayAndBetSettlementRequireSeparatePermissions: true,
+    },
     totals: {
-      inputEvents: events.length, validObservations: accepted.length, rejectedObservations: rejected.length,
+      inputEvents: events.length, validObservations: accepted.length, eligibleObservations: eligible.length,
+      excludedBySourcePolicy: excludedByPolicy.length, rejectedObservations: rejected.length,
       reconciledMatches: matches.length, multiSourceMatches: matches.filter((x) => x.sourceCount >= 2).length,
       singleSourceMatches: matches.filter((x) => x.sourceCount === 1).length,
       verifiedFinalResults: matches.filter((x) => x.status === 'final_verified').length,
       quarantinedConflicts: matches.filter((x) => x.status === 'quarantined_conflict').length,
     },
-    bySource, matches, rejected: rejected.slice(0, 500),
+    bySource, eligibleBySource, matches, rejected: rejected.slice(0, 500),
+    excludedByPolicy: excludedByPolicy.slice(0, 1000),
   };
 }
