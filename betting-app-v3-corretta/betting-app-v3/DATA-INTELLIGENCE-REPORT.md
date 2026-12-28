@@ -18,6 +18,10 @@ Only a source explicitly enabled for internal modeling and live consensus can en
 | TheRundown | Free tier allows internal business/personal use; end-user display requires Pro. Public schedule endpoint returns a no-odds snapshot up to 30 minutes old, 7 days of finals and 6 days ahead | Enabled for internal factual modeling/consensus only; collector writes a separate archive; never public display or bet settlement |
 | Live2Sport API | Public API described for personal analytics, academic work and prototyping | Disabled for commercial bookmaker use |
 | Live2Sport 2026 dataset | Publisher states CC BY 4.0 | Historical model training only, attribution required; not live consensus |
+| OpenFootball football.json | CC0 public-domain dedication; historical fixtures/results, latest season refreshed daily | Enabled for historical model training only; date-only timestamps handled conservatively |
+| football.csv | CC0-1.0 repositories | Enabled for historical model training when imported; not a live consensus feed |
+| Schochastics football results | Open Data Commons Attribution 1.0; 1.2M+ matches through 2023 | Enabled for historical model training with attribution; older records require quality checks |
+| Wyscout open event dataset | CC BY 4.0; 1,941 matches across seven competitions | Enabled for historical model training with attribution; not a live results feed |
 | football-data.org | Free tier: 12 competitions, delayed scores, fixtures/tables, 10 calls/min | Candidate only; commercial/model rights need confirmation |
 | API-Football | Free tier: 100 requests/day | Candidate only; commercial rights not confirmed |
 | TheSportsDB | Free API for development/testing; publishing app requires paid plan | Development/testing only |
@@ -31,10 +35,12 @@ Only a source explicitly enabled for internal modeling and live consensus can en
 ## Live collector
 
 - Added a TheRundown public schedule collector for all supported sports returned by its sports directory.
+- Added an OpenFootball CC0 collector for multi-season soccer results and fixtures.
+- Registered football.csv (CC0), Schochastics results (ODC-BY) and Wyscout open events (CC BY 4.0) as historical training sources.
 - It requests only the no-odds public schedule endpoint, never markets/prices.
 - It requires `THERUNDOWN_API_KEY`, throttles calls conservatively and stores output in `data/feeds/therundown-public.json`.
 - The feed archive is separate from `db.json`; it is not exposed to end users and is not used to settle customer bets.
-- `npm run engine:collect:therundown` refreshes the archive. `npm run engine:data-audit` then includes it in the internal-only source reconciliation report.
+- `npm run engine:collect:therundown` refreshes the live-window archive. `npm run engine:collect:openfootball` refreshes the historical soccer archive (season arguments are optional). `npm run engine:data-audit` includes both in the internal source reconciliation report. `npm run engine:shadow` loads both as internal training history only.
 
 ## Reconciliation changes
 
