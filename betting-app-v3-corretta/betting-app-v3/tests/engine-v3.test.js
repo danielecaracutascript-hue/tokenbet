@@ -192,3 +192,53 @@ test('soccer Poisson model refuses insufficient league history or team samples',
   assert.equal(poissonPmf(1.5, 0) > 0, true);
   assert.equal(poissonPmf(-1, 0), 0);
 });
+
+
+function scoredBasketballHistory(count = 120) {
+  return Array.from({ length: count }, (_, i) => {
+    const alphaHome = i % 2 === 0;
+    const home = alphaHome ? 'Alpha' : 'Beta';
+    const away = alphaHome ? 'Beta' : 'Alpha';
+    const event = settled(
+      `score-${i}`,
+      home,
+      away,
+      alphaHome ? 'home' : 'away',
+      new Date(Date.UTC(2025, 0, 1 + i)).toISOString(),
+      'basketball',
+    );
+    event.settlement = { type: 'auto-feed-score' };
+    event.liveScore = {
+      home: alphaHome ? 110 : 90,
+      away: alphaHome ? 90 : 110,
+      statusDetail: 'FINAL',
+    };
+    return event;
+  });
+}
+
+test('score-margin specialist is wired into the live prediction pipeline using final scores only', () => {
+  const history = scoredBasketballHistory();
+  const target = {
+    ...settled('target-basket', 'Alpha', 'Beta', 'home', '2026-01-01T12:00:00.000Z', 'basketball'),
+    status: 'open',
+    winningOutcomeId: undefined,
+    settledAt: undefined,
+    settlement: undefined,
+    liveScore: undefined,
+  };
+  const prediction = predictForSport(target, [...history, target]);
+  assert.equal(prediction.specialistModel.ready, true);
+  assert.equal(prediction.specialistModel.algorithm, 'verified-score-margin-normal-v1');
+  assert.equal(prediction.modelProfile.activeAlgorithm, 'verified-score-margin-normal-v1');
+  assert.ok(prediction.probabilities[0] > prediction.probabilities[1]);
+  assert.equal(prediction.publishable, false);
+});
+
+test('score-margin specialist receives only pre-event settled scores in walk-forward evaluation', () => {
+  const result = walkForwardBacktest(scoredBasketballHistory(), 'basketball');
+  assert.ok(result.specialist.count > 0);
+  assert.equal(result.specialist.model, 'verified-score-margin-normal-v1');
+  assert.ok(Number.isFinite(result.specialist.metrics.brier));
+  assert.ok(Number.isFinite(result.specialist.metrics.logLoss));
+});
