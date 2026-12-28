@@ -53,3 +53,17 @@ test('collector fetches only the public odds-free schedule and returns normalize
 test('collector requires an API key and does not silently run unauthenticated', async () => {
   await assert.rejects(() => collectTheRundownSchedules({ fetchImpl: async () => ({ ok: true, json: async () => ({}) }) }), /THERUNDOWN_API_KEY/);
 });
+
+
+test('TheRundown parser recovers the home team from event_name when only one team is normalized', () => {
+  const partial = {
+    ...fixture,
+    teams_normalized: [{ name: 'Utah', mascot: 'Jazz', is_home: false, is_away: true }],
+    schedule: { event_name: 'Utah at Portland - 2026-12-27T01:00:00Z' },
+  };
+  const result = normalizeTheRundownEvent(partial, { sportName: 'NBA', asOf: '2026-12-27T05:00:00Z', isFinalList: true });
+  assert.equal(result.valid, true);
+  assert.equal(result.event.meta.home, 'Portland');
+  assert.equal(result.event.meta.away, 'Utah Jazz');
+  assert.equal(result.event.status, 'settled');
+});
