@@ -14,7 +14,7 @@ function settled(id, home, away, winner, date, sport = 'soccer') {
     ? [{ id: `${id}-h`, label: `1 - ${home}` }, { id: `${id}-x`, label: 'X - Pareggio' }, { id: `${id}-a`, label: `2 - ${away}` }]
     : [{ id: `${id}-h`, label: home }, { id: `${id}-a`, label: away }];
   const winningOutcomeId = winner === 'draw' ? `${id}-x` : winner === 'home' ? `${id}-h` : `${id}-a`;
-  return { id, sport, status: 'settled', source: 'test', title: `${home} vs ${away}`, meta: { home, away }, outcomes, winningOutcomeId, startAt: date, settledAt: new Date(Date.parse(date) + 2 * 60 * 60 * 1000).toISOString() };
+  return { id, sport, status: 'settled', source: 'therundown', title: `${home} vs ${away}`, meta: { home, away }, outcomes, winningOutcomeId, startAt: date, settledAt: new Date(Date.parse(date) + 2 * 60 * 60 * 1000).toISOString() };
 }
 
 function openEvent(id = 'next') {
@@ -241,4 +241,19 @@ test('score-margin specialist receives only pre-event settled scores in walk-for
   assert.equal(result.specialist.model, 'verified-score-margin-normal-v1');
   assert.ok(Number.isFinite(result.specialist.metrics.brier));
   assert.ok(Number.isFinite(result.specialist.metrics.logLoss));
+});
+
+
+test('model training excludes feeds without internal commercial-use permission', () => {
+  const match = settled('source-policy', 'Alpha FC', 'Beta FC', 'home', '2026-01-01T12:00:00Z');
+  for (const source of ['espn', 'sofascore', 'flashscore', 'live2sport', 'thesportsdb', 'unknown-source']) {
+    match.source = source;
+    assert.equal(trainingRecords([match], 'soccer').length, 0, `${source} must not enter commercial model training`);
+  }
+  match.source = 'therundown';
+  assert.equal(trainingRecords([match], 'soccer').length, 1);
+  match.source = 'real';
+  assert.equal(trainingRecords([match], 'soccer').length, 1, 'legacy TheRundown alias remains supported');
+  match.source = 'live2sport_dataset';
+  assert.equal(trainingRecords([match], 'soccer').length, 1, 'CC BY 4.0 historical dataset is permitted for internal training');
 });
