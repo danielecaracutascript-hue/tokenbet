@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildUniversalPricing, calculateDecimalOdds, PRICING_MARKET_CATALOG } from '../../engine/v3/pricing/universal-pricing.js';
+import { normalizeTheRundownEvent } from '../../engine/v3/data-intelligence/collectors/therundown-public.js';
 
 test('catalog includes all 15 registered sports', () => {
   assert.equal(Object.keys(PRICING_MARKET_CATALOG).length, 15);
@@ -54,4 +55,38 @@ test('does not expose a 3-way hockey market as the 2-way moneyline', () => {
   const result = buildUniversalPricing({ events, predictions });
   assert.equal(result.rows.find((row) => row.marketId === 'match_winner_2way').status, 'unavailable');
   assert.match(result.rows.find((row) => row.marketId === 'match_winner_2way').reason, /non compatibili/);
+});
+
+test('TheRundown normalizer emits two-way outcomes for basketball and football', () => {
+  const raw = {
+    event_id: 123,
+    event_date: '2027-01-02T20:00:00Z',
+    teams_normalized: [
+      { name: 'Home', mascot: 'Team', is_home: true },
+      { name: 'Away', mascot: 'Team', is_away: true },
+    ],
+  };
+  const basketball = normalizeTheRundownEvent(raw, { sportName: 'NBA' });
+  const football = normalizeTheRundownEvent({ ...raw, event_id: 124 }, { sportName: 'NFL' });
+  assert.equal(basketball.event.marketId, 'match_winner_2way');
+  assert.deepEqual(basketball.event.outcomes.map((item) => item.id), ['home', 'away']);
+  assert.equal(football.event.marketId, 'match_winner_2way');
+  assert.deepEqual(football.event.outcomes.map((item) => item.id), ['home', 'away']);
+});
+
+test('TheRundown normalizer preserves 1X2 only for sports with regulation draws', () => {
+  const raw = {
+    event_id: 125,
+    event_date: '2027-01-02T20:00:00Z',
+    teams_normalized: [
+      { name: 'Home', mascot: 'FC', is_home: true },
+      { name: 'Away', mascot: 'FC', is_away: true },
+    ],
+  };
+  const soccer = normalizeTheRundownEvent(raw, { sportName: 'Soccer' });
+  const hockey = normalizeTheRundownEvent({ ...raw, event_id: 126 }, { sportName: 'NHL' });
+  assert.equal(soccer.event.marketId, 'match_winner_1x2');
+  assert.deepEqual(soccer.event.outcomes.map((item) => item.id), ['home', 'draw', 'away']);
+  assert.equal(hockey.event.marketId, 'match_winner_2way');
+  assert.deepEqual(hockey.event.outcomes.map((item) => item.id), ['home', 'away']);
 });
