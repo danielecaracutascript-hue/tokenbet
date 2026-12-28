@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { normalizeLive2SportDatasetRow, parseCsvLine, LIVE2SPORT_DATASET_PUBLISHED_AT } from '../engine/v3/data-intelligence/collectors/live2sport-dataset.js';
-import { trainingRecords } from '../engine/v3/statistics/elo.js';
+import { trainingRecords, resultFromEvent } from '../engine/v3/statistics/elo.js';
+import { getSourceConfig } from '../engine/v3/data-intelligence/source-registry.js';
 
 const row = {
   match_id: '3598111',
@@ -48,6 +49,9 @@ test('dataset rows after the publication date and unsupported sports are rejecte
 
 test('licensed historical dataset scores can feed score models without being bet settlements', () => {
   const result = normalizeLive2SportDatasetRow(row).event;
+  assert.equal(getSourceConfig(result.source).permissions.internalModeling, true);
+  assert.equal(result.dataProvenance.source, result.source);
+  assert.equal(resultFromEvent(result), 1);
   const [record] = trainingRecords([result], 'basketball');
   assert.deepEqual(record.score, { home: 70, away: 69 });
   assert.equal(result.settlement, undefined);
