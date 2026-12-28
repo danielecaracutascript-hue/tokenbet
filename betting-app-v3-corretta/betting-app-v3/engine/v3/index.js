@@ -5,7 +5,7 @@ import { walkForwardBacktest } from './backtesting/walk-forward.js';
 import { auditSportsData } from './data-quality/audit.js';
 import { reconcileEventCorpus } from './data-intelligence/index.js';
 
-export const ENGINE_VERSION = '3.4.0';
+export const ENGINE_VERSION = '3.7.0';
 export const ENGINE_MODE = 'shadow';
 
 export function runShadowEngine(db, { includeBacktests = true } = {}) {

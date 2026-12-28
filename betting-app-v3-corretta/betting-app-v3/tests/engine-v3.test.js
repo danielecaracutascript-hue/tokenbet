@@ -77,7 +77,7 @@ test('shadow engine reports all sports and keeps production publishing disabled'
   assert.equal(state.summary.supportedSports, 15);
   assert.equal(state.mode, 'shadow');
   assert.equal(state.policy.productionPublishingEnabled, false);
-  assert.equal(state.engineVersion, '3.4.0');
+  assert.equal(state.engineVersion, '3.7.0');
   assert.equal(state.dataQuality.totals.supportedSports, 15);
   assert.equal(state.predictions[0].publishable, false);
 });
@@ -93,7 +93,7 @@ test('prediction excludes results dated after the event (no temporal leakage)', 
   const withFutureLeakTrap = predictForSport(event, [...history, future, event]);
   assert.deepEqual(withFutureLeakTrap.probabilities, baseline.probabilities);
   assert.equal(withFutureLeakTrap.trainingCutoff, '2026-06-01T12:00:00.000Z');
-  assert.equal(withFutureLeakTrap.modelVersion, 3);
+  assert.equal(withFutureLeakTrap.modelVersion, 4);
 });
 
 test('prediction is blocked when event timestamp is missing', () => {

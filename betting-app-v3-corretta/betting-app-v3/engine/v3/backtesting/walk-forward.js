@@ -2,6 +2,7 @@ import { SPORT_ELO_CONFIG, trainingRecords, buildEloTable } from '../statistics/
 import { SPORTS } from '../core/sport-registry.js';
 import { probabilitiesForSport } from '../models/sport-models.js';
 import { predictSoccerPoisson } from '../models/soccer-poisson.js';
+import { predictScoreMargin } from '../models/score-distribution.js';
 import { brierScore, logLoss, summarizeScores } from './metrics.js';
 
 /**
@@ -57,17 +58,29 @@ export function walkForwardBacktest(events, sport) {
         });
       } else specialistSkipped += 1;
     } else if (sport === 'soccer' && target.outcomeCount === 3) specialistSkipped += 1;
+    else if (['basketball', 'hockey', 'football'].includes(sport) && target.outcomeCount === 2) {
+      const specialized = predictScoreMargin({ sport, records: prior, home: target.home, away: target.away });
+      if (specialized.ready && target.score) {
+        specialistScores.push({
+          brier: brierScore(specialized.probabilities, actualIndex),
+          logLoss: logLoss(specialized.probabilities, actualIndex),
+          eventId: target.eventId,
+          startDate: target.startDate,
+          trainingCount: specialized.sampleSize,
+        });
+      } else specialistSkipped += 1;
+    }
   }
   return {
     count: scores.length,
     skipped,
     metrics: summarizeScores(scores),
-    specialist: sport === 'soccer' ? {
-      model: 'independent-poisson-attack-defence-v1',
+    specialist: sport === 'soccer' || ['basketball', 'hockey', 'football'].includes(sport) ? {
+      model: sport === 'soccer' ? 'independent-poisson-attack-defence-v1' : 'verified-score-margin-normal-v1',
       count: specialistScores.length,
       skipped: specialistSkipped,
       metrics: summarizeScores(specialistScores),
-      note: 'Valutazione specialistica solo su eventi con punteggio finale verificato e storico sufficiente nella stessa competizione.',
+      note: sport === 'soccer' ? 'Valutazione specialistica solo su eventi con punteggio finale verificato e storico sufficiente nella stessa competizione.' : 'Valutazione specialistica solo su punteggi verificati e campione minimo per sport e partecipante.',
     } : null,
     methodology: 'Per ogni evento, training limitato a risultati con settledAt precedente a startAt dell’evento target.',
     note: 'Valutazione cronologica pre-evento; nessuna quota provider utilizzata.',

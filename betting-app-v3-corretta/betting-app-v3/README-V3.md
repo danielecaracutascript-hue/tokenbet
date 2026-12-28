@@ -1,4 +1,4 @@
-# Betting App — Engine V3.4 (Independent)
+# Betting App — Engine V3.7 (Independent)
 
 ## Stato della consegna
 
@@ -115,3 +115,12 @@ Il report viene scritto in `data-intelligence-report.json`. Il normale refresh V
 Il modulo riconcilia i record attualmente presenti in `db.json`; non effettua scraping autonomo né introduce nuovi endpoint di provider. I collector esistenti continuano ad acquisire i dati secondo la loro implementazione attuale. Se il vecchio processo di sincronizzazione ha già fuso più fonti in un unico record, le fonti originali non sono ricostruibili retroattivamente: il sistema non inventa quindi conferme indipendenti. Le soglie e i pesi iniziali dei provider sono configurazione provvisoria, non una misurazione empirica della loro accuratezza. I punteggi vengono considerati verificabili solo quando i feed riportano esplicitamente uno stato finale e le condizioni temporali sono coerenti.
 
 **Nessuna previsione o quota viene promossa in produzione da questo modulo.** Le condizioni d'uso e i permessi di riutilizzo commerciale di ciascun provider devono essere verificati separatamente prima dell'uso operativo.
+
+
+## Engine V3.7 — verified score-margin specialist models
+
+The V3.7 shadow engine adds an experimental score-margin probability model for basketball, hockey and American football. It consumes only strict final scores carried by the chronological training records. It estimates team-neutralized score margins, observed home advantage and empirical margin variance, then maps the expected margin to a two-way match-winner probability. Minimum requirements are 80 verified sport scores and 8 score observations for each participant.
+
+The walk-forward evaluator now reports the score-margin specialist separately from the Elo baseline. Soccer continues to use its competition-specific Poisson model. Other sports remain on their existing result-rating baseline until score semantics and domain-specific samples are available. No totals, handicaps, period markets or player props are inferred from a match-winner model.
+
+All models remain in development/shadow and publishable remains false. The score-margin model is experimental and not a validated betting edge. See ENGINE-V3.7-REPORT.md.
