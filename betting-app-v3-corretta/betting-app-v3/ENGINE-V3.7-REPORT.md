@@ -25,4 +25,4 @@ The GitHub repository supplied for this work contains package version 2.4.0 and 
 
 ## Validation
 
-Automated tests added for normalized probabilities, insufficient-sample blocking, unsupported sports and non-mutation of input history. Full project tests must run in a Node environment with dependencies installed; no claim of a completed full-suite run is made from the GitHub API editing session.
+Automated tests cover normalized probabilities, insufficient-sample blocking, unsupported sports, non-mutation of input history, integration into the live prediction pipeline, and specialist walk-forward evaluation using synthetic final-score fixtures. A GitHub Actions workflow now runs `npm ci` and `npm test` for pull requests and pushes to this branch. At the time of this report update, GitHub has not returned a workflow run for the new workflow, so the suite is not yet reported as passing. No claim of a completed full-suite run is made.
