@@ -17,7 +17,7 @@ Only a source explicitly enabled for internal modeling and live consensus can en
 |---|---|---|
 | TheRundown | Free tier allows internal business/personal use; end-user display requires Pro. Public schedule endpoint returns a no-odds snapshot up to 30 minutes old, 7 days of finals and 6 days ahead | Enabled for internal factual modeling/consensus only; collector writes a separate archive; never public display or bet settlement |
 | Live2Sport API | Public API described for personal analytics, academic work and prototyping | Disabled for commercial bookmaker use |
-| Live2Sport 2026 dataset | Publisher states CC BY 4.0 | Historical model training only, attribution required; not live consensus |
+| Live2Sport 2026 dataset | Hugging Face dataset card: CC BY 4.0; 331,831 finished matches across 26 sports / 2,559 competitions | Enabled for historical model training and historical cross-check with attribution; importer strips odds, implied probabilities and TV channels |
 | OpenFootball football.json | CC0 public-domain dedication; historical fixtures/results, latest season refreshed daily | Enabled for historical model training only; date-only timestamps handled conservatively |
 | football.csv | CC0-1.0 repositories | Enabled for historical model training when imported; not a live consensus feed |
 | Schochastics football results | Open Data Commons Attribution 1.0; 1.2M+ matches through 2023 | Enabled for historical model training with attribution; older records require quality checks |
@@ -36,6 +36,7 @@ Only a source explicitly enabled for internal modeling and live consensus can en
 
 - Added a TheRundown public schedule collector for all supported sports returned by its sports directory.
 - Added an OpenFootball CC0 collector for multi-season soccer results and fixtures.
+- Added a Live2Sport 2026 CC BY 4.0 CSV/GZIP importer covering 26 sports; it imports only match identity, timestamps, final scores and outcome, discarding odds/probabilities/broadcast data.
 - Registered football.csv (CC0), Schochastics results (ODC-BY) and Wyscout open events (CC BY 4.0) as historical training sources.
 - It requests only the no-odds public schedule endpoint, never markets/prices.
 - It requires `THERUNDOWN_API_KEY`, throttles calls conservatively and stores output in `data/feeds/therundown-public.json`.
