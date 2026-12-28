@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { collectOpenFootballHistory, normalizeOpenFootballMatch } from '../engine/v3/data-intelligence/collectors/openfootball.js';
 import { trainingRecords } from '../engine/v3/statistics/elo.js';
+import { predictForSport } from '../engine/v3/models/index.js';
 
 const finalMatch = {
   date: '2025-05-25',
@@ -26,8 +27,13 @@ test('OpenFootball CC0 result normalizes with conservative date-only knowledge t
 
 test('date-only historical results cannot leak into same-day predictions', () => {
   const result = normalizeOpenFootballMatch(finalMatch, { season: '2024-25', leagueCode: 'it.1', leagueName: 'Serie A' }).event;
-  const sameDayCandidate = { sport: 'soccer', status: 'open', startAt: '2025-05-25T18:00:00Z' };
-  assert.equal(trainingRecords([result, sameDayCandidate], 'soccer').length, 1);
+  const sameDayCandidate = {
+    id: 'same-day-fixture', sport: 'soccer', status: 'open', startAt: '2025-05-25T18:00:00Z',
+    meta: { home: 'Lazio', away: 'Juventus' },
+    outcomes: [{ id: 'h', label: '1 - Lazio' }, { id: 'x', label: 'X - Draw' }, { id: 'a', label: '2 - Juventus' }],
+  };
+  const prediction = predictForSport(sameDayCandidate, [result, sameDayCandidate]);
+  assert.equal(prediction.sampleSize, 0, 'same-day date-only result must not be used before its conservative end-of-day availability bound');
 });
 
 test('collector downloads JSON seasons without odds and records missing league-season files', async () => {
