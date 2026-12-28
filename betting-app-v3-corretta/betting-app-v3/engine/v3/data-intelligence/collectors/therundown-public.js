@@ -86,9 +86,9 @@ export function normalizeTheRundownEvent(raw, { sportName, asOf } = {}) {
       settlementTimestampSource: settledAt ? 'first_observed_final_snapshot' : null,
       winningOutcomeId,
       outcomes: [
-        { id: 'home', label: 'home' },
-        { id: 'away', label: 'away' },
-        { id: 'draw', label: 'draw' },
+        { id: 'home', label: `1 - ${home}` },
+        { id: 'draw', label: 'X - Draw' },
+        { id: 'away', label: `2 - ${away}` },
       ],
       meta: { home, away, sourceSportId: raw.sport_id ?? null },
       liveScore: score,
