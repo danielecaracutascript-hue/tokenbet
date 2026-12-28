@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TokenBet - Scommesse Sportive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand" id="brandHome" role="button" tabindex="0">
+        <span class="brand-mark">token</span><span class="brand-mark-accent">bet</span>
+      </div>
+      <nav class="main-nav">
+        <button class="nav-link active" data-view="sport">🎮 Sport</button>
+        <button class="nav-link" data-view="live">In-Play</button>
+        <button class="nav-link" data-view="mine">Le mie giocate</button>
+      </nav>
+    </div>
+    <div class="topbar-right">
+      <div id="authGuest" class="auth-guest">
+        <button class="btn-login" id="btnShowLogin">Accedi</button>
+        <button class="btn-join" id="btnShowRegister">Registrati</button>
+      </div>
+      <div id="authUser" class="auth-user hidden">
+        <div class="user-balance-box">
+          <span class="user-balance-label">Disponibile</span>
+          <span class="user-balance-val" id="balanceValue">0</span>
+          <span class="user-balance-unit">sats</span>
+        </div>
+        <button class="bonus-pill hidden" id="bonusPill" title="Bonus e requisito di puntata">🎁 Bonus</button>
+        <div class="user-menu">
+          <span class="user-name" id="userName"></span>
+          <button class="btn-logout" id="btnLogout">Esci</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="subbar">
+    <div class="subbar-left">
+      <span class="subbar-title">Calcio</span>
+      <span class="subbar-sep">•</span>
+      <span class="subbar-muted" id="subbarContext">Quote interne • Live • Cash-out • Lightning BTC</span>
+    </div>
+    <div class="subbar-right">
+      <button class="btn-sync" id="btnSync" title="Aggiorna eventi">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+        <span>Aggiorna</span>
+      </button>
+      <button class="btn-sync" id="btnWallet">Wallet</button>
+    </div>
+  </div>
+
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-head">Offerta</div>
+        <button class="side-item active" data-filter-sport="all">
+          <span class="side-icon">★</span>
+          <span class="side-label">In primo piano</span>
+          <span class="side-count" id="countAll">0</span>
+        </button>
+        <button class="side-item" data-filter-sport="soccer">
+          <span class="side-icon">⚽</span>
+          <span class="side-label">Calcio</span>
+          <span class="side-count" id="countSoccer">0</span>
+        </button>
+        <button class="side-item" data-filter-sport="basketball">
+          <span class="side-icon">🏀</span>
+          <span class="side-label">Basket</span>
+          <span class="side-count" id="countBasket">0</span>
+        </button>
+        <button class="side-item" data-filter-sport="tennis">
+          <span class="side-icon">🎾</span>
+          <span class="side-label">Tennis</span>
+          <span class="side-count" id="countTennis">0</span>
+        </button>
+        <button class="side-item" data-filter-sport="football">
+          <span class="side-icon">🏈</span>
+          <span class="side-label">Football USA</span>
+          <span class="side-count" id="countFootball">0</span>
+        </button>
+        <button class="side-item" data-filter-sport="hockey">
+          <span class="side-icon">🏒</span>
+          <span class="side-label">Hockey</span>
+          <span class="side-count" id="countHockey">0</span>
+        </button>
+        <button class="side-item" data-filter-sport="baseball">
+          <span class="side-icon">⚾</span>
+          <span class="side-label">Baseball</span>
+          <span class="side-count" id="countBaseball">0</span>
+        </button>
+        <button class="side-item" data-filter-sport="table_tennis">
+          <span class="side-icon">🏓</span>
+          <span class="side-label">Tennis tavolo</span>
+          <span class="side-count" id="countTableTennis">0</span>
+        </button>
+        <button class="side-item" data-filter-sport="darts">
+          <span class="side-icon">🎯</span>
+          <span class="side-label">Freccette</span>
+          <span class="side-count" id="countDarts">0</span>
+        </button>
+        <button class="side-item" data-filter-sport="volleyball">
+          <span class="side-icon">🏐</span>
+          <span class="side-label">Volley</span>
+          <span class="side-count" id="countVolleyball">0</span>
+        </button>
+        <button class="side-item" data-filter-sport="handball">
+          <span class="side-icon">🤾</span>
+          <span class="side-label">Pallamano</span>
+          <span class="side-count" id="countHandball">0</span>
+        </button>
+        <button class="side-item" data-filter-sport="rugby">
+          <span class="side-icon">🏉</span>
+          <span class="side-label">Rugby</span>
+          <span class="side-count" id="countRugby">0</span>
+        </button>
+        <button class="side-item" data-filter-sport="cricket">
+          <span class="side-icon">🏏</span>
+          <span class="side-label">Cricket</span>
+          <span class="side-count" id="countCricket">0</span>
+        </button>
+        <button class="side-item" data-filter-sport="snooker">
+          <span class="side-icon">🎱</span>
+          <span class="side-label">Snooker</span>
+          <span class="side-count" id="countSnooker">0</span>
+        </button>
+        <button class="side-item" data-filter-sport="combat">
+          <span class="side-icon">🥊</span>
+          <span class="side-label">Arti marziali</span>
+          <span class="side-count" id="countCombat">0</span>
+        </button>
+        <button class="side-item" data-filter-sport="esports">
+          <span class="side-icon">🎮</span>
+          <span class="side-label">eSports</span>
+          <span class="side-count" id="countEsports">0</span>
+        </button>
+</div>
+      <div class="sidebar-section">
+        <div class="sidebar-head">Competizioni</div>
+        <div id="leagueList" class="league-list">
+          <div class="side-muted">Sincronizza per caricare le competizioni.</div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-col">
+      <div class="main-toolbar">
+        <div class="search-wrap">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="searchInput" class="search-input" placeholder="Cerca squadra o evento..." />
+        </div>
+        <div class="toolbar-filters">
+          <select id="sortFilter" class="select-filter" title="Ordina">
+            <option value="priority">Principali / campionati</option>
+            <option value="time">Orario d'inizio</option>
+          </select>
+          <select id="whenFilter" class="select-filter" title="Quando">
+            <option value="all">Tutti gli orari</option>
+            <option value="today">Oggi</option>
+            <option value="tomorrow">Domani</option>
+          </select>
+          <select id="statusFilter" class="select-filter">
+            <option value="open">Aperti</option>
+            <option value="all">Tutti</option>
+            <option value="closed">Chiusi</option>
+            <option value="settled">Liquidati</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="view-sport" class="view active">
+        <div id="welcomeBanner" class="welcome-banner">
+          <button class="welcome-close" id="welcomeClose" aria-label="Chiudi banner">&times;</button>
+          <div class="welcome-badge">🎁 OFFERTA DI BENVENUTO</div>
+          <div class="welcome-content">
+            <div class="welcome-title">50 sats gratis alla registrazione <span>+ 100% sulla prima ricarica</span></div>
+            <div class="welcome-sub">Bonus fino a 50.000 sats • Requisito 20x (1.000 sats di puntate) • Prelievo Lightning dopo il completamento</div>
+          </div>
+          <div class="welcome-actions">
+            <button class="welcome-cta" id="welcomeCta">Registrati ora</button>
+          </div>
+        </div>
+        <div id="featuredBlock" class="featured-block hidden">
+          <div class="featured-head">
+            <div>
+              <h2 class="featured-title">Eventi principali</h2>
+              <p class="featured-sub">Analisi automatica su campionati e match in evidenza (modello interno + dati feed disponibili).</p>
+            </div>
+          </div>
+          <div id="featuredContainer" class="featured-grid"></div>
+        </div>
+        <div id="eventsContainer" class="events-container">
+          <div class="loading-state">Caricamento eventi...</div>
+        </div>
+      </div>
+
+      <div id="view-live" class="view">
+        <div class="panel-block">
+          <div class="panel-block-head">
+            <h2>In-Play</h2>
+            <p>Eventi in corso con aggiornamento automatico.</p>
+          </div>
+          <div id="liveContainer" class="events-container"></div>
+        </div>
+      </div>
+
+      <div id="view-mine" class="view">
+        <div class="panel-block">
+          <div class="panel-block-head">
+            <h2>Le mie giocate</h2>
+            <p>Storico delle scommesse piazzate con il tuo account.</p>
+          </div>
+          <div id="myBetsContainer">
+            <div class="empty-state">Accedi per vedere le tue giocate.</div>
+          </div>
+        </div>
+        <div class="panel-block" style="margin-top:16px;">
+          <div class="panel-block-head">
+            <h2>Le mie schedine</h2>
+            <p>Schedine multiple salvate: vengono pagate automaticamente se tutte le selezioni vincono.</p>
+          </div>
+          <div id="mySlipsContainer">
+            <div class="empty-state">Accedi per vedere le tue schedine.</div>
+          </div>
+        </div>
+        <div class="panel-block" style="margin-top:16px;">
+          <div class="panel-block-head">
+            <h2>Classifica</h2>
+            <p>Giocatori ordinati per saldo.</p>
+          </div>
+          <div id="leaderboardContainer"></div>
+        </div>
+      </div>
+    </main>
+
+    <aside class="betslip">
+      <div class="betslip-head">
+        <span>Schedina</span>
+        <span class="betslip-count" id="slipCount">0</span>
+      </div>
+      <div id="slipBody" class="betslip-body">
+        <div class="slip-empty">
+          <div class="slip-empty-icon">?</div>
+          <div class="slip-empty-title">La schedina ? vuota</div>
+          <div class="slip-empty-text">Clicca su una quota per aggiungere una selezione.</div>
+        </div>
+      </div>
+      <div id="slipFooter" class="betslip-footer hidden">
+        <div class="slip-row">
+          <label class="slip-label" for="stakeInput">Importo</label>
+          <div class="stake-wrap">
+            <input id="stakeInput" class="slip-input" type="number" min="1" step="1" value="1000" />
+            <span class="stake-suffix">sats</span>
+          </div>
+        </div>
+        <div class="slip-summary">
+          <div class="slip-summary-row">
+            <span>Quota</span>
+            <strong id="slipOdds">-</strong>
+          </div>
+          <div class="slip-summary-row">
+            <span>Vincita potenziale</span>
+            <strong class="slip-win" id="slipWin">0.00</strong>
+          </div>
+        </div>
+        <div id="slipError" class="slip-error"></div>
+        <button class="btn-place" id="btnPlaceBet">Piazza scommessa</button>
+        <p class="slip-note" id="slipNote">Saldo in sats. Prelievi/depositi via Lightning o on-chain.</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Auth modal -->
+  <div id="authModal" class="modal hidden">
+    <div class="modal-backdrop" data-close="authModal"></div>
+    <div class="modal-card modal-card-sm">
+      <div class="modal-head">
+        <h2 id="authTitle">Accedi</h2>
+        <button class="icon-btn" data-close="authModal" aria-label="Chiudi">&times;</button>
+      </div>
+      <p class="modal-sub" id="authSubtitle">Accedi al tuo conto TokenBet.</p>
+      <form id="authForm" class="form">
+        <label class="field">
+          <span>Nome utente</span>
+          <input class="input" name="username" autocomplete="username" required minlength="3" placeholder="es. mario" />
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input class="input" name="password" type="password" autocomplete="current-password" required minlength="4" placeholder="Minimo 6 caratteri" />
+        </label>
+        <label class="field hidden" id="authReferralField">
+          <span>Codice referral (opzionale)</span>
+          <input class="input" name="referralCode" autocomplete="off" maxlength="12" placeholder="Es. 2FFB67D7" />
+        </label>
+        <div id="authError" class="form-error"></div>
+        <button type="submit" class="btn-submit" id="authSubmit">Accedi</button>
+      </form>
+      <div class="auth-switch">
+        <span id="authSwitchText">Non hai un conto?</span>
+        <button class="link-btn" id="authSwitchBtn">Registrati</button>
+      </div>
+      <div class="auth-bonus">Nuovo conto: <strong>+50 sats</strong> di bonus (20x) e <strong>+100%</strong> sulla prima ricarica fino a 50.000 sats.</div>
+    </div>
+  </div>
+
+  <!-- Event detail / settle modal -->
+  <div id="detailModal" class="modal hidden">
+    <div class="modal-backdrop" data-close="detailModal"></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="modal-kicker" id="detailCategory"></div>
+          <h2 id="detailTitle">Dettaglio evento</h2>
+        </div>
+        <button class="icon-btn" data-close="detailModal" aria-label="Chiudi">&times;</button>
+      </div>
+      <div id="detailBody"></div>
+    </div>
+  </div>
+
+  <!-- Bonus modal -->
+  <div id="bonusModal" class="modal hidden">
+    <div class="modal-backdrop" data-close="bonusModal"></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>🎁 Bonus e requisito di puntata</h2>
+        <button class="icon-btn" data-close="bonusModal" aria-label="Chiudi">&times;</button>
+      </div>
+      <div id="bonusBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Wallet modal -->
+  <div id="walletModal" class="modal hidden">
+    <div class="modal-backdrop" data-close="walletModal"></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="modal-kicker">Lightning BTC</div>
+          <h2>Wallet sats</h2>
+        </div>
+        <button class="icon-btn" data-close="walletModal" aria-label="Chiudi">&times;</button>
+      </div>
+      <p class="modal-sub" id="walletModeText">Gestisci il saldo in satoshi (sats).</p>
+      <div class="wallet-balance">
+        <span>Saldo disponibile</span>
+        <strong id="walletBalance">0 sats</strong>
+      </div>
+      <div class="wallet-grid">
+        <div class="wallet-box">
+          <h3>Deposito</h3>
+          <p class="muted small" id="depositHelp">Deposita via Lightning o Bitcoin on-chain.</p>
+          <label class="field">
+            <span>Importo (sats) - per deposito Lightning (qualsiasi importo)</span>
+            <input class="input" id="depositAmount" type="number" min="1" step="1" value="10000" />
+          </label>
+          <div class="form-actions" style="justify-content:flex-start;flex-wrap:wrap;gap:8px;">
+            <button class="btn-submit" id="btnCreateDeposit" style="width:auto;padding:12px 18px;">Crea invoice Lightning</button>
+            <button class="btn-secondary" id="btnCreateOnchainDeposit" style="width:auto;padding:12px 18px;">Genera indirizzo Bitcoin</button>
+            <button class="btn-secondary" id="btnDemoDeposit" style="display:none;">Deposito demo</button>
+          </div>
+          <div id="depositError" class="form-error"></div>
+          <div id="depositResult" class="deposit-result hidden">
+            <label class="field">
+              <span id="depositResultLabel">Invoice / Indirizzo</span>
+              <textarea class="input input-textarea" id="depositInvoice" rows="4" readonly></textarea>
+            </label>
+            <div class="form-actions" style="justify-content:flex-start;">
+              <button class="btn-secondary" id="btnCopyInvoice">Copia</button>
+              <button class="btn-submit" id="btnCheckDeposit" style="width:auto;padding:12px 18px;">Ho pagato, verifica</button>
+            </div>
+            <div class="muted small" id="depositStatusText"></div>
+          </div>
+        </div>
+        <div class="wallet-box">
+          <h3>Prelievo</h3>
+          <p class="muted small">Preleva su Lightning (invoice BOLT11) oppure su indirizzo Bitcoin on-chain.</p>
+          <label class="field">
+            <span>Invoice BOLT11 o indirizzo Bitcoin (bc1...)</span>
+            <textarea class="input input-textarea" id="withdrawInvoice" rows="4" placeholder="lnbc... oppure bc1..."></textarea>
+          </label>
+          <label class="field">
+            <span>Importo (sats) - obbligatorio per prelievo on-chain</span>
+            <input class="input" id="withdrawAmount" type="number" min="1" step="1" placeholder="es. 50000" />
+          </label>
+          <div class="form-actions" style="justify-content:flex-start;">
+            <button class="btn-submit" id="btnWithdraw" style="width:auto;padding:12px 18px;">Preleva</button>
+          </div>
+          <div id="withdrawError" class="form-error"></div>
+        </div>
+      </div>
+      <div class="detail-section">
+        <h3>Movimenti recenti</h3>
+        <div id="walletHistory" class="muted small">Accedi per vedere i movimenti.</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

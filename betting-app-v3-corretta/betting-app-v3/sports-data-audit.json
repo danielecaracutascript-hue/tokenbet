@@ -1,0 +1,2412 @@
+{
+  "generatedAt": "2026-12-28T14:46:51.452Z",
+  "totals": {
+    "events": 6474,
+    "settled": 3542,
+    "validSettled": 3282,
+    "invalidSettled": 260,
+    "supportedSports": 15
+  },
+  "errorCounts": {
+    "settlement_precedes_start": 1,
+    "winning_outcome_missing": 259,
+    "winning_outcome_unmatched": 259
+  },
+  "bySport": {
+    "soccer": {
+      "events": 1818,
+      "settled": 1357,
+      "validSettled": 1177,
+      "usableHistoricalResults": 1177,
+      "uniqueParticipants": 2196,
+      "verifiedFinalScores": 63,
+      "scoreCoverage": 0.0535,
+      "scoreByLeague": {
+        "soccer-mls": 1,
+        "soccer-eng1": 1,
+        "soccer-ger1": 2,
+        "soccer-esp1": 1,
+        "soccer-ita1": 5,
+        "soccer-jpn1": 8,
+        "soccer-copr": 3,
+        "l2s-soccer": 19,
+        "espn-ita2": 5,
+        "espn-bel1": 3,
+        "espn-ger1": 1,
+        "espn-ger2": 3,
+        "espn-ned1": 2,
+        "espn-aus1": 1,
+        "espn-uecl": 8
+      },
+      "rejectedSettled": 180
+    },
+    "basketball": {
+      "events": 1903,
+      "settled": 775,
+      "validSettled": 775,
+      "usableHistoricalResults": 775,
+      "uniqueParticipants": 1304,
+      "verifiedFinalScores": 33,
+      "scoreCoverage": 0.0426,
+      "scoreByLeague": {
+        "basket-ncaa": 3,
+        "basket-nba": 8,
+        "l2s-basketball": 6,
+        "espn-nba": 12,
+        "espn-ncaab": 4
+      },
+      "rejectedSettled": 0
+    },
+    "hockey": {
+      "events": 1006,
+      "settled": 593,
+      "validSettled": 565,
+      "usableHistoricalResults": 565,
+      "uniqueParticipants": 735,
+      "verifiedFinalScores": 12,
+      "scoreCoverage": 0.0212,
+      "scoreByLeague": {
+        "hockey-nhl": 5,
+        "espn-nhl": 7
+      },
+      "rejectedSettled": 28
+    },
+    "volleyball": {
+      "events": 564,
+      "settled": 352,
+      "validSettled": 352,
+      "usableHistoricalResults": 352,
+      "uniqueParticipants": 602,
+      "verifiedFinalScores": 0,
+      "scoreCoverage": 0,
+      "scoreByLeague": {},
+      "rejectedSettled": 0
+    },
+    "handball": {
+      "events": 338,
+      "settled": 201,
+      "validSettled": 165,
+      "usableHistoricalResults": 165,
+      "uniqueParticipants": 315,
+      "verifiedFinalScores": 0,
+      "scoreCoverage": 0,
+      "scoreByLeague": {},
+      "rejectedSettled": 36
+    },
+    "tennis": {
+      "events": 184,
+      "settled": 63,
+      "validSettled": 63,
+      "usableHistoricalResults": 63,
+      "uniqueParticipants": 80,
+      "verifiedFinalScores": 0,
+      "scoreCoverage": 0,
+      "scoreByLeague": {},
+      "rejectedSettled": 0
+    },
+    "football": {
+      "events": 128,
+      "settled": 58,
+      "validSettled": 58,
+      "usableHistoricalResults": 58,
+      "uniqueParticipants": 84,
+      "verifiedFinalScores": 54,
+      "scoreCoverage": 0.931,
+      "scoreByLeague": {
+        "foot-ncaa": 16,
+        "foot-nfl": 30,
+        "espn-ncaaf": 8
+      },
+      "rejectedSettled": 0
+    },
+    "baseball": {
+      "events": 119,
+      "settled": 47,
+      "validSettled": 47,
+      "usableHistoricalResults": 47,
+      "uniqueParticipants": 41,
+      "verifiedFinalScores": 0,
+      "scoreCoverage": 0,
+      "scoreByLeague": {},
+      "rejectedSettled": 0
+    },
+    "cricket": {
+      "events": 83,
+      "settled": 22,
+      "validSettled": 22,
+      "usableHistoricalResults": 22,
+      "uniqueParticipants": 34,
+      "verifiedFinalScores": 0,
+      "scoreCoverage": 0,
+      "scoreByLeague": {},
+      "rejectedSettled": 0
+    },
+    "rugby": {
+      "events": 46,
+      "settled": 43,
+      "validSettled": 27,
+      "usableHistoricalResults": 27,
+      "uniqueParticipants": 54,
+      "verifiedFinalScores": 0,
+      "scoreCoverage": 0,
+      "scoreByLeague": {},
+      "rejectedSettled": 16
+    },
+    "combat": {
+      "events": 45,
+      "settled": 0,
+      "validSettled": 0,
+      "usableHistoricalResults": 0,
+      "uniqueParticipants": 0,
+      "verifiedFinalScores": 0,
+      "scoreCoverage": 0,
+      "scoreByLeague": {},
+      "rejectedSettled": 0
+    },
+    "darts": {
+      "events": 192,
+      "settled": 19,
+      "validSettled": 19,
+      "usableHistoricalResults": 19,
+      "uniqueParticipants": 33,
+      "verifiedFinalScores": 0,
+      "scoreCoverage": 0,
+      "scoreByLeague": {},
+      "rejectedSettled": 0
+    },
+    "snooker": {
+      "events": 28,
+      "settled": 9,
+      "validSettled": 9,
+      "usableHistoricalResults": 9,
+      "uniqueParticipants": 12,
+      "verifiedFinalScores": 0,
+      "scoreCoverage": 0,
+      "scoreByLeague": {},
+      "rejectedSettled": 0
+    },
+    "table_tennis": {
+      "events": 12,
+      "settled": 0,
+      "validSettled": 0,
+      "usableHistoricalResults": 0,
+      "uniqueParticipants": 0,
+      "verifiedFinalScores": 0,
+      "scoreCoverage": 0,
+      "scoreByLeague": {},
+      "rejectedSettled": 0
+    },
+    "esports": {
+      "events": 6,
+      "settled": 3,
+      "validSettled": 3,
+      "usableHistoricalResults": 3,
+      "uniqueParticipants": 4,
+      "verifiedFinalScores": 0,
+      "scoreCoverage": 0,
+      "scoreByLeague": {},
+      "rejectedSettled": 0
+    }
+  },
+  "invalidExamples": [
+    {
+      "id": "ev_7b153269-57ec-4eb7-85c6-6e7dc0b70582",
+      "result": {
+        "valid": false,
+        "errors": [
+          "settlement_precedes_start"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_ba05d3bd1e26f166921e1c6a",
+            "name": "Frosinone"
+          },
+          "away": {
+            "id": "ent_eb960370be611fd869947c42",
+            "name": "Lazio"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_2cc0255f-1895-4a88-a94b-613e48b3cf61",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_9c35910e8feaec4f8e12048b",
+            "name": "Al-Batnan"
+          },
+          "away": {
+            "id": "ent_9677205f3b3b0bf03efbed22",
+            "name": "Benghazi Al-Jadida"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_306ba196-4228-4be8-bb7f-56954463f63a",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_f80f10a04f187d6505c7f835",
+            "name": "Don Bosco"
+          },
+          "away": {
+            "id": "ent_24e34c41ed3b5177aa791a03",
+            "name": "Sanga Balende"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_545d3a78-2068-448d-885c-4114708f2a0d",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_65c91213c88dc67ac2f2a68d",
+            "name": "Al Taawon Ajdabya"
+          },
+          "away": {
+            "id": "ent_80ce54bbf74c0d9c7173d6cf",
+            "name": "Darnes"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_39600801-086b-4a29-8834-63d644a5e5eb",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_bd8ff18fa0e2622fb1224800",
+            "name": "Downtown"
+          },
+          "away": {
+            "id": "ent_b4f6bdbe1545dcdbccfae96b",
+            "name": "LISCR"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_80609799-9bc7-4df0-9b6e-f2e6a2b0bb1b",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_c8a694a0fbf9495b146b2c54",
+            "name": "District 17"
+          },
+          "away": {
+            "id": "ent_bf2252935e1b3529bcd53ff2",
+            "name": "BEA Mountain"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_b1eae1c0-38e9-4432-9bab-8edd97842d1d",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_bcefe61c4872cdacfe1076bc",
+            "name": "Otôho"
+          },
+          "away": {
+            "id": "ent_cc6eb443ec7f28a422944031",
+            "name": "Étoile du Congo"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_6274bf38-1780-48e1-bff2-06d30b8d6a7a",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_0699960e0851511f89496861",
+            "name": "Al-Merrikh Khashm El-Girba"
+          },
+          "away": {
+            "id": "ent_3580210cc2725cc45bc29923",
+            "name": "Al-Mergheni"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_46d554c6-ee85-43ac-a724-e92ef8834984",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_94a4c9b97fe2000ae08dd590",
+            "name": "Al-Ittihad Tripoli"
+          },
+          "away": {
+            "id": "ent_a6657b82613cbb7efe163887",
+            "name": "Al Bashayer Misrata"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_54b8d9a0-2551-4a5a-931a-315ba7cd5ba1",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_618fa6d222625a347939afc8",
+            "name": "Manzini Sea Birds"
+          },
+          "away": {
+            "id": "ent_9e135c2e2501e73a92f4b057",
+            "name": "Tabankulu Celtics"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_f02b5515-ddfb-42a0-91b6-f10c58640d3a",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_bb44d63248e7db1120112fe0",
+            "name": "BDF XI"
+          },
+          "away": {
+            "id": "ent_e6493c7fd6fa84fcbe851b3f",
+            "name": "Matebele"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_400b0ddc-a209-45c9-8223-cb862132ecf1",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_0cb003e2c49156131315d7d5",
+            "name": "Al Ittihad Misurata"
+          },
+          "away": {
+            "id": "ent_674b90477c7093c562f6d5cb",
+            "name": "Al-Watan"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_916674af-9081-4089-abe7-d7bb8e01e2e1",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_1b62650757ce34bc1a79e0eb",
+            "name": "Nsuopun Fidelity"
+          },
+          "away": {
+            "id": "ent_b18120e3075ed1a68468862e",
+            "name": "Elmina Sharks"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_dfa6dbd7-c262-47fa-b175-db608703c316",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_85c054a6a510826bc2b0bdf7",
+            "name": "7th Wave"
+          },
+          "away": {
+            "id": "ent_9c0cb0cd7cb4c2264dd1bd71",
+            "name": "Koforidua Semper"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_ae26ba37-ecf2-47d9-aab8-bb6831efe4fd",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_2ac067cac07716ea51c116d6",
+            "name": "True Democracy"
+          },
+          "away": {
+            "id": "ent_a4dad789ee1a29c8cbc75465",
+            "name": "International Allies"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_b8c0a7e1-aad7-496a-b43e-12dae6ae8f5b",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_62b625f5d9c037dbd14f1215",
+            "name": "AS GNN"
+          },
+          "away": {
+            "id": "ent_2c7c494ee76fdc15eb0de4a8",
+            "name": "AS UAM"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_8d806b38-91be-4f5c-ae30-c210d24cf156",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_2cc1fc44cc0040355502fd1f",
+            "name": "Kondzo"
+          },
+          "away": {
+            "id": "ent_35f00241825301f17e16136e",
+            "name": "Jeunesse Unie de Kintélé"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_493007c4-869e-462d-8c06-81a1639597a1",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_f489a33b1eb280331efd6960",
+            "name": "Union Military"
+          },
+          "away": {
+            "id": "ent_bab65e4b9182eff9c5ed3a33",
+            "name": "Al-Hilal Benghazi"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_37c379e2-d7e9-474a-bee7-d989fe059bdd",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_a72d78e63442401e5cea9f5e",
+            "name": "Shaita"
+          },
+          "away": {
+            "id": "ent_cb40a6340f3fe0fdb2c25eff",
+            "name": "LPRC Oilers"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_b7326aaa-f418-426e-8617-d48d3568b309",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_851d98f4c12c7ea1382ec1ae",
+            "name": "Police XI"
+          },
+          "away": {
+            "id": "ent_d50f50be62c5e423ebe862cb",
+            "name": "Prisons XI Gaborone"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_0fea8c67-1f3f-4d28-b11a-38310fd2edde",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_b9005c3603aa9f0e5c2528f3",
+            "name": "Uerdingen"
+          },
+          "away": {
+            "id": "ent_f6c8b68326adab48ce585aa9",
+            "name": "St Tonis"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_c853e0f2-c3b2-46a4-827f-cf06423e944b",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_23149ca651f5d534a36ad12a",
+            "name": "Germania Ratingen"
+          },
+          "away": {
+            "id": "ent_8dcc612325dd05a2ac02a413",
+            "name": "Wuppertal"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_77942fd7-f48a-4fd0-8bf5-7b6f42894bf3",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_0ec83975636f795a8981fddb",
+            "name": "Meerbusch"
+          },
+          "away": {
+            "id": "ent_06886dcbc954dbd31b67817c",
+            "name": "Holzheim"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_a30dd643-3d52-437c-b1b3-b27e8971c331",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_9253533bd073fd1ca8038592",
+            "name": "Solingen-Wald 03"
+          },
+          "away": {
+            "id": "ent_0a1b5a5836448d4487e2f9b2",
+            "name": "Dingden"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_d6741368-dba6-4b2e-bd8e-22025d412677",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_b9d508d6361262f6c53d8765",
+            "name": "Monheim"
+          },
+          "away": {
+            "id": "ent_b140043c6ea1545591a338eb",
+            "name": "Schonnebeck"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_68610beb-d73a-48ce-9a1d-3e34cb3e5397",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_6c16d39c08ae2a76d31d521b",
+            "name": "Jüchen-Garzweiler"
+          },
+          "away": {
+            "id": "ent_25d86a8b3785663d26f807cc",
+            "name": "Büderich"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_c5aa04e5-5d30-4c46-a45c-437de9aef3cc",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_d71a54a07201f1b05f6a6ec6",
+            "name": "Scherpenberg"
+          },
+          "away": {
+            "id": "ent_180d91bb58f793c691bf3971",
+            "name": "Velbert"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_2a83e393-7e3d-4b01-933a-e047edcfcd4a",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_b7a60e4f522a3f8e066db7ff",
+            "name": "Newry City"
+          },
+          "away": {
+            "id": "ent_71d0cb9d667a0050055ea3b4",
+            "name": "Queens University Belfast"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_c47c1eae-1b8d-40b6-8295-10f9d8bc00ac",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_06905f9317f4e5234b7feb98",
+            "name": "Glenavon"
+          },
+          "away": {
+            "id": "ent_a2d14b5bf9a480c93ac73300",
+            "name": "Ballinamallard United"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_fc1158d8-165e-4364-afcd-5f44fd563fb3",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_c93397289d8e0aa80b6ab43e",
+            "name": "Newington"
+          },
+          "away": {
+            "id": "ent_d3cc385628bdf3d786acd3f1",
+            "name": "Strabane Athletic"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_88003c54-a1b4-4751-9d65-06c25ab34070",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_208cb8c5d668fa90b7ed1f1a",
+            "name": "Hound Dogs"
+          },
+          "away": {
+            "id": "ent_17b35532ec7ba2902a205622",
+            "name": "Magpies"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_9b8c6684-95a7-4374-b39f-ced7d38c6438",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "hockey",
+        "participants": {
+          "home": {
+            "id": "ent_284e7cc12f7c262d691aed07",
+            "name": "Augustana Vikings"
+          },
+          "away": {
+            "id": "ent_97243c12b3fe029f587c47b6",
+            "name": "Alaska Nanooks"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_90a262bb-916b-4b3a-abd2-e95d344f1c37",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "hockey",
+        "participants": {
+          "home": {
+            "id": "ent_d914aa102e8bb7ccdf4177b4",
+            "name": "JHT Kalajoki"
+          },
+          "away": {
+            "id": "ent_3fddfde967473d645ce5e8f2",
+            "name": "Virkiä"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_1fc1995a-9a4d-495c-b042-260203bf4fe7",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "hockey",
+        "participants": {
+          "home": {
+            "id": "ent_eb620f0fbd416ce64943b4f7",
+            "name": "Haukat Järvenpää"
+          },
+          "away": {
+            "id": "ent_90a1912ecea3c4a5145c98c3",
+            "name": "Laser HT"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_fdc04f46-0332-45d8-9b62-e898e06e8667",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "hockey",
+        "participants": {
+          "home": {
+            "id": "ent_dff56af331719a43a36fc475",
+            "name": "Tigers Bayreuth"
+          },
+          "away": {
+            "id": "ent_0a4041038f1ced02b4491994",
+            "name": "Heilbronner Falken"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_7208e096-cbbb-4f4b-afad-8ac15245635b",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "hockey",
+        "participants": {
+          "home": {
+            "id": "ent_5cbcd046318dc6f742ac1ba8",
+            "name": "Kaufbeuren"
+          },
+          "away": {
+            "id": "ent_39019a0bad3316e2511e530d",
+            "name": "Füssen"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_69ddbd07-4b4b-456f-817b-5fd5c323361a",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "hockey",
+        "participants": {
+          "home": {
+            "id": "ent_044dbace36033bedef9ab596",
+            "name": "Lindau"
+          },
+          "away": {
+            "id": "ent_7f625ca8a566a7c5df2bc825",
+            "name": "Peiting"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_7245bfcb-fd3c-4a88-ad70-f0171d766636",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "hockey",
+        "participants": {
+          "home": {
+            "id": "ent_29f3c1e5c93afb358c8c4549",
+            "name": "Passau"
+          },
+          "away": {
+            "id": "ent_a4d95cd55d498d0f0347c584",
+            "name": "Hochstadt"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_7117d2df-e8fe-4e74-928b-0a9c8437e477",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "hockey",
+        "participants": {
+          "home": {
+            "id": "ent_6eb4c1ad684efc6cd2ba4b57",
+            "name": "VER Selb"
+          },
+          "away": {
+            "id": "ent_29a5c47418ffe3f60b87410a",
+            "name": "Erding"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_d1db002a-a15a-48c6-90ee-dd4af10d7257",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "hockey",
+        "participants": {
+          "home": {
+            "id": "ent_0e285590b379e5e4375a0be6",
+            "name": "Stuttgart Rebels"
+          },
+          "away": {
+            "id": "ent_8dc0bbc3fab898d12ba3c98d",
+            "name": "Deggendorfer"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_a9289d09-9c30-43c1-8358-689fab630e54",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "handball",
+        "participants": {
+          "home": {
+            "id": "ent_61cb8622341eb76faadd6779",
+            "name": "Brskovo"
+          },
+          "away": {
+            "id": "ent_47c0bc8b159df5043ace446c",
+            "name": "Mornar Bar"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_360a5ea9-ebfd-46b9-b48d-9a74c2368c9d",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "handball",
+        "participants": {
+          "home": {
+            "id": "ent_8629c3d26490993b94571e40",
+            "name": "Vogosca Poljine Hills"
+          },
+          "away": {
+            "id": "ent_f485ccbe134e25891440d26e",
+            "name": "Maglaj"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_99b37416-0416-42ba-a898-9929bbc9d692",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_7f59157b2516c2d8428bc24a",
+            "name": "Shinagawa"
+          },
+          "away": {
+            "id": "ent_4504d5c220d5e08da6f42453",
+            "name": "Shriker Osaka"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_2d3d74ec-2405-4ef6-a368-c9fbd77dea7d",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_ce9ec297e57538eed401beab",
+            "name": "Magyar Futsal Akadémia"
+          },
+          "away": {
+            "id": "ent_3aaa14592dcc6ccec6c75198",
+            "name": "Veszprém"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_621402d2-bb09-4fef-a7f6-d5113534f743",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_10690a4890b0f47c573b12e7",
+            "name": "Borås"
+          },
+          "away": {
+            "id": "ent_092089ccac8d04fd56020216",
+            "name": "Skoftebyns"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_4802f1c3-3366-4e70-9e5b-e73f7e5a2454",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_e588676222fbbd713d4853ae",
+            "name": "Norrköping"
+          },
+          "away": {
+            "id": "ent_78cf7b78a14871affb190004",
+            "name": "Ektorp"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_dbb56216-0648-4cb7-9dc7-2d4ce5f07c79",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_f7578b8712ca6755736561ab",
+            "name": "Söder"
+          },
+          "away": {
+            "id": "ent_db75bbb2e25b2322a36d52b7",
+            "name": "Ankaret"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_f3d81ea3-74c0-418c-943f-ffc2708ca63e",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_67275c9f532d63f8b9d5f4e9",
+            "name": "Esbjerg"
+          },
+          "away": {
+            "id": "ent_48073bb6fef6b72980926153",
+            "name": "Aarhus"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_1c5bfb10-6817-4512-b2b5-217fc67def9e",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_14ad3478f99046e8f1ba3c9d",
+            "name": "Bochnia"
+          },
+          "away": {
+            "id": "ent_6b17071d8d3801af206bc19a",
+            "name": "AZS UŚ Katowice"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_830c0aa9-cd9a-4d14-9bd8-b93f5147e27b",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_914dfa24ffffd5946d953dd3",
+            "name": "Sevnica"
+          },
+          "away": {
+            "id": "ent_1580ba9a13f7e42d48cf6e61",
+            "name": "KMN Kobarid"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_6ce655ae-ca22-4d3f-9bfe-68f7365e7430",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_2fcea7d6f2e22c1dd4d30afd",
+            "name": "Anderlecht"
+          },
+          "away": {
+            "id": "ent_51f93c3759e5a21de02ded0c",
+            "name": "Topsport Antwerpen"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_15b38375-ed3c-4c5c-b227-6e9b458d7a4a",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_8daa0fea7f0a12b4f0ece88e",
+            "name": "Újpest"
+          },
+          "away": {
+            "id": "ent_cd3c49a02090d8809c80b3a1",
+            "name": "DEAC Debrecen"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_c97ef8e9-dce4-4551-956c-ae800927ab03",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_e8dc40fb090a389b7239103e",
+            "name": "Genk"
+          },
+          "away": {
+            "id": "ent_f560bcecd8035550a1bbe723",
+            "name": "Real Elmos Herentals"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_3dac4996-2988-4856-a332-705f3d431255",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_9dcfd32d12f5e2b1993ad405",
+            "name": "Sensei Sushi Anderlecht"
+          },
+          "away": {
+            "id": "ent_3cf8ce49c7671b7c8b73c3bc",
+            "name": "Vilvoorde"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_a4f47b05-9f89-49de-820c-0d048175886a",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_2d91b459078b4a8a8a9a825a",
+            "name": "Bouraza Brussels"
+          },
+          "away": {
+            "id": "ent_915f6d7500a69da22248205b",
+            "name": "Gantoise"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_ebebf2d2-3f3b-4467-a42a-9fd37510ac7e",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_1f2c228b544eb67898c68dea",
+            "name": "Pibo Bilzen"
+          },
+          "away": {
+            "id": "ent_3065fe66024d1d09b8df650c",
+            "name": "Eisden-Dorp"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_9086a489-6a3e-4e6f-a5d5-baab2d1234ab",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_87680d9734650370c861cb54",
+            "name": "Unión África Ceutí"
+          },
+          "away": {
+            "id": "ent_1f3bf5218e998d11908a002c",
+            "name": "Melistar"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_afe25d47-8d25-422d-a635-8995715052ea",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_b73269c9183a32351e1f4db2",
+            "name": "Burela Pescados Rubén"
+          },
+          "away": {
+            "id": "ent_119514a1665ead82bb042def",
+            "name": "Xerez"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_12d258a0-6c1d-480b-8b18-09d50bcc5d6c",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_887d43e58100029d1897a5e6",
+            "name": "Dakota"
+          },
+          "away": {
+            "id": "ent_3eaf3014b4ad3e21d851b3be",
+            "name": "Deportivo Nacional"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_fe9d54a6-3a77-4678-8323-1b0e8d6c3bb6",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "hockey",
+        "participants": {
+          "home": {
+            "id": "ent_c228e6175ab8af94b719407d",
+            "name": "Slovakia U20"
+          },
+          "away": {
+            "id": "ent_8a9f55eb9aa408b95c51e79b",
+            "name": "Switzerland U20"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_dfabc80c-9087-4cb9-b823-323f0d0cb62f",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "hockey",
+        "participants": {
+          "home": {
+            "id": "ent_12a12501ce98728e1f6344a7",
+            "name": "Maine Black Bears"
+          },
+          "away": {
+            "id": "ent_29197a9436234db5e4b4ba03",
+            "name": "Army Black Knights"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_2fbc2d59-6a64-443e-9f21-6ff2443e6f51",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "hockey",
+        "participants": {
+          "home": {
+            "id": "ent_5a9de5728c6bd9ed7ef1450c",
+            "name": "Vermont Catamounts"
+          },
+          "away": {
+            "id": "ent_15535e0e751698ed20a6a4cd",
+            "name": "Dartmouth Big Green"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_d5969bdb-2f90-499b-99fb-dd6e40e23e56",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "hockey",
+        "participants": {
+          "home": {
+            "id": "ent_284e7cc12f7c262d691aed07",
+            "name": "Augustana Vikings"
+          },
+          "away": {
+            "id": "ent_97243c12b3fe029f587c47b6",
+            "name": "Alaska Nanooks"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_f1fbd100-224d-46ae-b834-69559898a0b8",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "hockey",
+        "participants": {
+          "home": {
+            "id": "ent_c730e863accb4deaf1407098",
+            "name": "Riemu"
+          },
+          "away": {
+            "id": "ent_881c2e1f073c53657dbeb7b3",
+            "name": "Kotkan Titaanit"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_11e7ed90-3436-4271-9dfa-31d8a12cbbe6",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "hockey",
+        "participants": {
+          "home": {
+            "id": "ent_ece37a5fdee39456218b4b82",
+            "name": "Puigcerdà"
+          },
+          "away": {
+            "id": "ent_d9e41a59250bdc0333381113",
+            "name": "Jaca"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_3b946fdd-f23f-4cd1-a67c-cec57cb1ff68",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "handball",
+        "participants": {
+          "home": {
+            "id": "ent_a7dd8f311127ffb671708942",
+            "name": "Brave Kings Kariya"
+          },
+          "away": {
+            "id": "ent_97b5a491d864ca222d885347",
+            "name": "Daido Steel"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_e370718a-41b8-4cda-918b-2b77a7fc052b",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "handball",
+        "participants": {
+          "home": {
+            "id": "ent_ffc0958225f598052c0ce144",
+            "name": "Barcelona II"
+          },
+          "away": {
+            "id": "ent_a56919a403af7efd918a7b6c",
+            "name": "Antequera"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_4a3fe4a1-8b51-425d-8a01-7d248f635eec",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "handball",
+        "participants": {
+          "home": {
+            "id": "ent_8629c3d26490993b94571e40",
+            "name": "Vogosca Poljine Hills"
+          },
+          "away": {
+            "id": "ent_f485ccbe134e25891440d26e",
+            "name": "Maglaj"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_d0afaf99-fe59-4428-82db-fcbf5991823b",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "handball",
+        "participants": {
+          "home": {
+            "id": "ent_a6b4c7f2ecf32225c1e5f1af",
+            "name": "Berchem"
+          },
+          "away": {
+            "id": "ent_eb5b4b488389d5ed07ccdfb8",
+            "name": "Handball Esch"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_c31a8421-60b7-42af-9e8c-7bbb21daa240",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "handball",
+        "participants": {
+          "home": {
+            "id": "ent_829d52f9549c90357897965b",
+            "name": "Cisne"
+          },
+          "away": {
+            "id": "ent_749d01682a515a15c848ab78",
+            "name": "BM Huesca"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_29759341-563a-48f6-b728-37e9a2642703",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "handball",
+        "participants": {
+          "home": {
+            "id": "ent_e564f1b2f7357380361dbb74",
+            "name": "Quabit Guadalajara"
+          },
+          "away": {
+            "id": "ent_6356b97e26d61c396e5014c6",
+            "name": "Anaitasuna"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_83ad9a51-bb84-4378-9914-fd8c6c33e727",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "handball",
+        "participants": {
+          "home": {
+            "id": "ent_3d6f9e6155ba2719fb6ff14a",
+            "name": "Benidorm"
+          },
+          "away": {
+            "id": "ent_e51de720aecbfcc3abd2b734",
+            "name": "BM Sinfín"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_04b7eabd-717c-4751-8738-e9ce28ff1478",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "handball",
+        "participants": {
+          "home": {
+            "id": "ent_51621ed7ae139b4b9f0ae7a8",
+            "name": "Burgos"
+          },
+          "away": {
+            "id": "ent_fcfe20efd3089736b3572b00",
+            "name": "Zaragoza"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_d29f6bcc-7b81-4001-9e80-93c579d37480",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "handball",
+        "participants": {
+          "home": {
+            "id": "ent_d05249ec38e3b33663f1916e",
+            "name": "Agustinos Alicante"
+          },
+          "away": {
+            "id": "ent_ec948ec21f013fefb8e9faf6",
+            "name": "Zamora"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_79466315-8094-4499-b587-29f1f3c40792",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "handball",
+        "participants": {
+          "home": {
+            "id": "ent_340b9ccca3d5835b736a2836",
+            "name": "OAR Coruña"
+          },
+          "away": {
+            "id": "ent_52887470aa4b6418e4493440",
+            "name": "Oviedo"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_0a61af22-d4b8-4c19-9c50-541bd98815da",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "handball",
+        "participants": {
+          "home": {
+            "id": "ent_a2eb717796da135853eaa7be",
+            "name": "Eivissa"
+          },
+          "away": {
+            "id": "ent_f8a1ad13f34486e0534dcb7d",
+            "name": "Amenabar Zarautz"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_6e7632d7-937e-4717-832c-a952b7ba5a0c",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "handball",
+        "participants": {
+          "home": {
+            "id": "ent_c0f52a0308282e237b7e1fcf",
+            "name": "Diekirch"
+          },
+          "away": {
+            "id": "ent_02c8f8ecabf84add6d41d047",
+            "name": "Red Boys Differdange"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_b0c1201f-ab53-40a3-9ef0-8ab268490c1a",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "rugby",
+        "participants": {
+          "home": {
+            "id": "ent_83363258bca7155a7b5b7c83",
+            "name": "Toyota Verblitz"
+          },
+          "away": {
+            "id": "ent_e7848001e6413464359aa36a",
+            "name": "Kubota Spears"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_586693e6-a474-4516-97d5-7267c034c3d2",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "rugby",
+        "participants": {
+          "home": {
+            "id": "ent_420f013530fadf1dd034ca9f",
+            "name": "Toshiba Brave Lupus"
+          },
+          "away": {
+            "id": "ent_0a5b0b0e80f5470e97dc6135",
+            "name": "Panasonic Wild Knights"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_80aabb8a-1e95-4818-93ae-1f2a568a877d",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "rugby",
+        "participants": {
+          "home": {
+            "id": "ent_5779c36f069fd820ace76401",
+            "name": "Ricoh Black Rams"
+          },
+          "away": {
+            "id": "ent_afc94e2eb84e3905662e4b50",
+            "name": "Kobe Steel Kobelco Steelers"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_08a1daae-3fd1-4660-911f-e00ff3a84dd1",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "rugby",
+        "participants": {
+          "home": {
+            "id": "ent_71b6f0ad725e0f60187afe6c",
+            "name": "Shizuoka Blue Revs"
+          },
+          "away": {
+            "id": "ent_27af23c88dc6ecf22366e027",
+            "name": "Mitsubishi Sagamihara DynaBoars"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_1c9f46df-42c1-4132-8d5a-963852bd37b2",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "rugby",
+        "participants": {
+          "home": {
+            "id": "ent_eb48d9ecc44c3fcffc10c91c",
+            "name": "Currie"
+          },
+          "away": {
+            "id": "ent_21dc3cda8e82e4024e531ab8",
+            "name": "Watsonian"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_2f2c4c7e-f8dd-4b50-9ce6-94e3a0afd752",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "rugby",
+        "participants": {
+          "home": {
+            "id": "ent_9b8832fae58ba7c4152f2290",
+            "name": "Glasgow Hawks"
+          },
+          "away": {
+            "id": "ent_4e525396387e8fdc052fd1b5",
+            "name": "Edinburgh Academical"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_9e5011f0-8fea-4eda-956e-f27596719e7f",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "rugby",
+        "participants": {
+          "home": {
+            "id": "ent_768d0407ef29f09f548017e2",
+            "name": "Heriots"
+          },
+          "away": {
+            "id": "ent_3734b3ccb45d1447dae7afdb",
+            "name": "Melrose"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_76849ae2-4c4c-49fe-b7d0-68c25a13f057",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "rugby",
+        "participants": {
+          "home": {
+            "id": "ent_926e5954f189cc1f2c332de7",
+            "name": "GHA"
+          },
+          "away": {
+            "id": "ent_0586e178318d105bcd62f625",
+            "name": "Hawick"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_cfbc3557-7aaf-4036-a546-d636ebec81db",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "rugby",
+        "participants": {
+          "home": {
+            "id": "ent_a355e95ef26f88170be64921",
+            "name": "Pontypool"
+          },
+          "away": {
+            "id": "ent_ad0eee432ceafaa67a4cccc7",
+            "name": "Ebbw Vale"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_2870b6e9-5611-4057-a170-9685fed86549",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "rugby",
+        "participants": {
+          "home": {
+            "id": "ent_b4706838b43fb0a6d1653366",
+            "name": "Llandovery"
+          },
+          "away": {
+            "id": "ent_91a3173d39cab3c049cd2f1c",
+            "name": "Carmarthen Quins"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_b9846a20-e64f-4e80-96b0-2feb82c8eae3",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_369a3a8f1ee75ec6ff821498",
+            "name": "Örebro SK"
+          },
+          "away": {
+            "id": "ent_2c4b67bb2ad2bc0770b008c4",
+            "name": "Karlstad City"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_3be76700-92a0-4566-aae7-f5ea4b79aa49",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_f1ed26b0a6bfb97b5964b4d1",
+            "name": "Uddevalla"
+          },
+          "away": {
+            "id": "ent_f6e1d6cd1a4992623139c91d",
+            "name": "FC Kalmar"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_83983a8e-6431-43c0-933c-50789fa909d2",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_d153b2193e6a51612b2ca01e",
+            "name": "Viborg"
+          },
+          "away": {
+            "id": "ent_876425fb07f16d4eb544a1e9",
+            "name": "Albertslund"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_f0c986f5-c20f-4415-bc3d-7bdc91e1de1f",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_bb5b254a298845457a39baaa",
+            "name": "Ljiljan Göteborg"
+          },
+          "away": {
+            "id": "ent_6bf9563d29592a2c915afec4",
+            "name": "Kalmar United"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_b9d83e15-298e-4f83-a426-75f48265625c",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_c828c6c73f90fadabc289c26",
+            "name": "København"
+          },
+          "away": {
+            "id": "ent_dd2e09c9909fe4791d21300c",
+            "name": "Hjørring"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_3dabf34f-4b6d-4a5a-8c2e-7d320db036b3",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_a1843023239fab97d1ed0c60",
+            "name": "BiH Odense"
+          },
+          "away": {
+            "id": "ent_929757672e474930ea6c258c",
+            "name": "Hundested"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_fa0cdeec-6f91-42d1-8819-378f31d12b1b",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_9568a8d18639df6460d6bc23",
+            "name": "Talsi"
+          },
+          "away": {
+            "id": "ent_8f6d0dd0c6150e5238124ec7",
+            "name": "Futbola Parks Academy"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_865e6154-7908-494f-9c8a-1e25bc275429",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_283a768cbf9e938d5369be6c",
+            "name": "Beitar"
+          },
+          "away": {
+            "id": "ent_aa8d92b89f9fc94485538754",
+            "name": "Nikers"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_24a646a0-be7c-434f-978e-fa303b725934",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_c2d3c9b37c46c3537cfcd556",
+            "name": "AVClub"
+          },
+          "away": {
+            "id": "ent_28c676c3c38e20cb0ecbedf2",
+            "name": "Salaspils FA"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_6bfb8e9d-a889-4565-aef2-c12664b54cbc",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_2405fa373fdf0adfc2f81ed9",
+            "name": "Aizkraukle"
+          },
+          "away": {
+            "id": "ent_b78d01648be8366f436b362e",
+            "name": "TFK Salaspils"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_927aa78b-e575-4046-a66f-fe11db065e9a",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_51e9532bb94d91edb5389b08",
+            "name": "Optimum"
+          },
+          "away": {
+            "id": "ent_861db5a32a68fdbf8cff3a38",
+            "name": "Norilsk 2"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_0d03f0c6-1180-4b60-95e0-524a235e74da",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "soccer",
+        "participants": {
+          "home": {
+            "id": "ent_ae82edabdf91fe94d1ef36ab",
+            "name": "Volga Ulyanovsk"
+          },
+          "away": {
+            "id": "ent_03b8e156d88b09790f515c5a",
+            "name": "KPRF 2"
+          }
+        }
+      }
+    },
+    {
+      "id": "ev_eef271c8-6e70-49d6-aac0-5d0c7e9f8f22",
+      "result": {
+        "valid": false,
+        "errors": [
+          "winning_outcome_missing",
+          "winning_outcome_unmatched"
+        ],
+        "warnings": [],
+        "sport": "hockey",
+        "participants": {
+          "home": {
+            "id": "ent_e96a660f303b7ac857ab653d",
+            "name": "Kohtla-Järve Viru Sputnik"
+          },
+          "away": {
+            "id": "ent_baee8f0b64aeacd0e43b3ba2",
+            "name": "Vipers Tallinn"
+          }
+        }
+      }
+    }
+  ]
+}

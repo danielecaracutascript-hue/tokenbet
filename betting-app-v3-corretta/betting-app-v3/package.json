@@ -1,0 +1,17 @@
+{
+  "name": "betting-app",
+  "version": "2.4.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test",
+    "engine:shadow": "node scripts/run-engine-shadow.js",
+    "engine:audit": "node scripts/audit-sports-data.js",
+    "engine:data-audit": "node scripts/run-data-intelligence.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
