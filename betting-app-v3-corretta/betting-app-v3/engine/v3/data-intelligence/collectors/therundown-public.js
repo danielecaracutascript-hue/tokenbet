@@ -2,6 +2,18 @@ import { normalizeSport } from '../../core/sport-registry.js';
 
 
 const BASE_URL = 'https://therundown.io/api/v2';
+const COMPETITION_LABELS = Object.freeze({
+  'ncaaf': 'NCAA Football', 'nfl': 'NFL', 'mlb': 'MLB', 'nba': 'NBA',
+  'ncaab': 'NCAA Basketball', 'nhl': 'NHL', 'ufc': 'UFC', 'wnba': 'WNBA',
+  'mls': 'MLS', 'epl': 'Premier League', 'fra1': 'Ligue 1', 'ger1': 'Bundesliga',
+  'esp1': 'La Liga', 'ita1': 'Serie A', 'ita2': 'Serie B',
+  'uefa champions league': 'UEFA Champions League', 'europa league': 'Europa League',
+});
+
+function competitionLabel(raw, sportName) {
+  const name = String(sportName ?? '').trim();
+  return COMPETITION_LABELS[name.toLowerCase()] ?? String(raw?.schedule?.event_headline ?? name);
+}
 
 function canonicalSport(name) {
   const value = String(name ?? '').toLowerCase();
@@ -82,7 +94,7 @@ export function normalizeTheRundownEvent(raw, { sportName, asOf, isFinalList = f
     ? { home: scoreHome, away: scoreAway, statusDetail: raw?.score?.event_status_detail ?? raw?.score?.event_status ?? '' }
     : null;
 
-  const leagueLabel = String(raw?.schedule?.event_headline ?? sportName ?? '').trim();
+  const leagueLabel = competitionLabel(raw, sportName).trim();
   const leagueKey = leagueLabel.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
   return {
