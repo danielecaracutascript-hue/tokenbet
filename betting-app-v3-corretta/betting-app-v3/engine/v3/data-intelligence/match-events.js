@@ -15,6 +15,9 @@ function participantsCompatible(a, b) {
 
 export function canMatchObservations(a, b) {
   if (!a || !b || a.sport !== b.sport || !participantsCompatible(a, b) || !competitionCompatible(a, b)) return false;
+  if (a.startAtPrecision === 'date' || b.startAtPrecision === 'date') {
+    return a.startAt.slice(0, 10) === b.startAt.slice(0, 10);
+  }
   return Math.abs(Date.parse(a.startAt) - Date.parse(b.startAt)) <= SIX_HOURS;
 }
 
