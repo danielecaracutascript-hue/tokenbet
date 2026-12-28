@@ -1,5 +1,6 @@
 import { normalizeSport } from '../core/sport-registry.js';
 import { normalizeEntityName } from '../entities/canonicalize.js';
+import { getSourceConfig } from '../data-intelligence/source-registry.js';
 
 export const SPORT_ELO_CONFIG = Object.freeze({
   soccer: { scale: 400, k: 24, homeAdvantage: 55 },
@@ -66,8 +67,12 @@ function verifiedFinalScore(event, sport, result) {
 
 export function trainingRecords(events, sport) {
   if (!sport || !SPORT_ELO_CONFIG[sport]) return [];
-  return (events || []).filter((event) => normalizeSport(event.sport) === sport && event.status === 'settled' &&
-    !String(event.id || '').startsWith('ev_demo_') && event.source !== 'custom')
+  return (events || []).filter((event) => {
+    const sourcePolicy = getSourceConfig(event?.source)?.permissions;
+    return normalizeSport(event.sport) === sport && event.status === 'settled' &&
+      !String(event.id || '').startsWith('ev_demo_') && event.source !== 'custom' &&
+      sourcePolicy?.internalModeling === true;
+  })
     .map((event) => {
       const teams = participantNames(event);
       const result = resultFromEvent(event);
