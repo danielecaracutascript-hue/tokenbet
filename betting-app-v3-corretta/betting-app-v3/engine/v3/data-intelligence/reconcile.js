@@ -107,7 +107,7 @@ export function reconcileEventCorpus(events = [], { sourceRegistry = DATA_SOURCE
     if (eligibleForMode) {
       eligible.push(normalized.observation);
     } else {
-      excludedByPolicy.push({ eventId: event?.id ?? null, source: normalized.observation.source, reason: 'source_not_licensed_for_live_consensus' });
+      excludedByPolicy.push({ eventId: event?.id ?? null, source: normalized.observation.source, reason: mode === 'live' ? 'source_not_licensed_for_live_consensus' : 'source_not_licensed_for_historical_cross_check' });
     }
   }
   const clusters = clusterObservations(eligible);
